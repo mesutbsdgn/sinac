@@ -2001,7 +2001,8 @@ def liste_bloklari(c) -> list[dict]:
             cikti.append(blok)
         cur = []
     for b in doz_birimleri(c):
-        if b["liste"] and cur and cur[-1]["nolar"][-1] + 1 == b["nolar"][0] and len(cur) < 8:
+        if b["liste"] and cur and cur[-1]["nolar"][-1] is not None and b["nolar"][0] is not None \
+                and cur[-1]["nolar"][-1] + 1 == b["nolar"][0] and len(cur) < 8:
             cur.append(b)
         else:
             kapat()
@@ -2016,7 +2017,8 @@ def onceki_birimle_birlesik(c) -> list[dict]:
     bir birim sayılır (kilo bir önceki maddede)."""
     cikti, onceki = [], None
     for b in doz_birimleri(c):
-        if onceki and b["liste"] and onceki["liste"] and onceki["nolar"][-1] + 1 == b["nolar"][0] \
+        if onceki and b["liste"] and onceki["liste"] and onceki["nolar"][-1] is not None and b["nolar"][0] is not None \
+                and onceki["nolar"][-1] + 1 == b["nolar"][0] \
                 and not re.search(r"(?i)\d\s*kg(?![\w/])", b["tam"]) and re.search(r"(?i)kg", b["tam"]):
             kilolar = {x.group(1) for x in Y_KAN.finditer(onceki["tam"])}
             if len(kilolar) == 1 and not Y_MIKTAR_PERKG.search(onceki["tam"]):
@@ -3668,7 +3670,7 @@ def denetle(metin: str, olcum: dict | None = None, alan: str | None = None, dil:
     def ekleyici(kural, kaynak="md"):
         def ekle(boyut, duzey, mesaj, oneri="", ornek="", satir=None):
             bulgu.append({"boyut": boyut, "duzey": duzey, "mesaj": mesaj, "oneri": oneri, "kural": kural,
-                          "ornek": ornek, "satir": satir, "kaynak": kaynak})
+                          "ornek": ornek, "satir": satir if kaynak == "md" else None, "kaynak": kaynak})
         return ekle
 
     cekirdek(c, ekleyici, profil[a])
@@ -3698,9 +3700,12 @@ def denetle(metin: str, olcum: dict | None = None, alan: str | None = None, dil:
 
     # PDF metni: kimlik ve ilaç güvenliği PDF'te de (md ile PDF farklı olabilir)
     if pdf_metin:
-        ps = [{"no": None, "tam": satir_hazirla(x), "gor": satir_hazirla(x), "kod": False, "ham": x}
-              for x in pdf_metin.splitlines()]
-        cp = dict(c, satirlar=ps, tablo=[], tbl=tablo_ayristir(ps), _dz=None, tam="\n".join(x["tam"] for x in ps), gor="\n".join(x["gor"] for x in ps))
+        ps = [{"no": i, "tam": satir_hazirla(x), "gor": satir_hazirla(x), "kod": False, "ham": x}
+              for i, x in enumerate(pdf_metin.splitlines(), 1)]
+        pdf_birimler, _ = birim_analizi(ps, belge_dili)
+        pdf_satir_dili = {no: b["dil"] for b in pdf_birimler for no in b["nolar"]}
+        cp = dict(c, satirlar=ps, tablo=[], tbl=tablo_ayristir(ps), satir_dili=pdf_satir_dili, _dz=None,
+                  tam="\n".join(x["tam"] for x in ps), gor="\n".join(x["gor"] for x in ps))
         _, satir_sus_md = susturmalar(metin)
         mevcut = {}
         for b in bulgu:

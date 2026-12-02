@@ -6,7 +6,7 @@
 
 ### Tests your study notes: are they correct, do they teach, are they fit to publish?
 
-![License](https://img.shields.io/badge/license-usage%20rights-lightgrey) ![Format](https://img.shields.io/badge/format-Claude%20skill-8A63D2) ![Model](https://img.shields.io/badge/model-independent-brightgreen) ![Language](https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Tests](https://img.shields.io/badge/tests-261%20tests%20%2B%20211%20counterexamples-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![License](https://img.shields.io/badge/license-usage%20rights-lightgrey) ![Format](https://img.shields.io/badge/format-Claude%20skill-8A63D2) ![Model](https://img.shields.io/badge/model-independent-brightgreen) ![Language](https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Tests](https://img.shields.io/badge/tests-294%20tests%20%2B%20235%20counterexamples-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
@@ -34,6 +34,7 @@ both. The tool's own messages (warnings, suggestions, checklists) are in Turkish
 - [Examples from other fields](#examples-from-other-fields)
 - [Field detection and two languages](#field-detection-and-two-languages)
 - [Usage](#usage)
+- [French preparation and poster mode](#french-preparation-and-poster-mode)
 - [Installation](#installation)
 - [How it was tested](#how-it-was-tested)
 - [Evidence](#evidence)
@@ -318,6 +319,22 @@ up to date?"
 Drug 5.0 mg <!-- sinac: yoksay — teaching example of a wrong form; the correct one is below -->
 ```
 
+## French preparation and poster mode
+
+Since v2.2.0 Sınaç includes a separate **French preparation and poster/worksheet mode** that guides production of French
+study notes, landscape/portrait summary boards (*panolar*) and classroom board-game study guides (*Jeu de plateau*)
+without altering the 8-dimension core auditor:
+
+- **Guides:** [`references/fransizca-hazirlik.md`](references/fransizca-hazirlik.md) (read-only inventory lookup, 3-tier filter and CMap warnings for commercial e-books, primary French reference policy, 8 learning principles and house style) and [`references/fransizca-afis.md`](references/fransizca-afis.md) (3 poster/worksheet archetypes, semantic colour tokens, table layout rules, serpentine square numbering and grammar repair).
+- **Starter templates:** [`assets/fransizca-pano-sablon.md`](assets/fransizca-pano-sablon.md), [`assets/fransizca-fis-rehber-sablon.md`](assets/fransizca-fis-rehber-sablon.md), [`assets/fransizca-oyun-afisi-sablon.md`](assets/fransizca-oyun-afisi-sablon.md) (illustrated landscape *Jeu de plateau XL* board poster) and [`assets/fransizca-etkinlik-afisi-sablon.md`](assets/fransizca-etkinlik-afisi-sablon.md) (illustrated *Activité orale XL* thematic map/scene poster).
+- **Read-only inventory search, pre-flight helper and Chromium poster renderer**:
+
+```bash
+python3 scripts/fransizca_hazirlik.py --ara "parce que" --proje-kok <french-project-root>
+python3 scripts/fransizca_afis_uret.py DOC.md --cikti DOC.pdf --png DOC.png
+python3 scripts/fransizca_hazirlik.py DOC.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi] [--pdf DOC.pdf]
+```
+
 ## Installation
 
 ```bash
@@ -329,7 +346,7 @@ Python 3.9+, standard library only, no network. For PDF measurement, optional po
 
 ## How it was tested
 
-**Tests:** 261 tests (including 211 counterexamples and 8 gold/test sets, 178 documents), all passing.
+**Tests:** 294 tests (including 211 + 24 counterexamples and 8 gold/test sets, 178 documents), all passing.
 
 | File | Count | Scope |
 |---|---|---|
@@ -337,7 +354,8 @@ Python 3.9+, standard library only, no network. For PDF measurement, optional po
 | `test_ozellikler.py` | 38 tests | Real generated PDFs: font size, vector drawing, blank page, PDF content; `--duzelt` (fix), encoding, silencing, masking, ReDoS |
 | `test_f3.py` | 89 tests | Unit language guess, language-aware matching, lexicon, field groups, new rules |
 | `test_karsi_ornekler.py` | 1 test, 211 counterexamples | Regression set |
-| `test_sinama.py` | 71 tests | v2.1.1: unit doses, dose arithmetic in prose and tables, lab pairing, patient identity, teaching examples, speed |
+| `test_sinama.py` | 75 tests | v2.1.1–2.2.0: unit doses, dose arithmetic in prose and tables, lab pairing, patient identity, teaching examples, PDF list/line identity, speed |
+| `test_fransizca_hazirlik.py` | 29 tests, 24 blind counterexamples | French inventory lookup, Turkish dotted `İ` in French caps, HTML/Markdown and multiline CSS checks, serpentine board & thematic poster checks, 4 starter templates |
 | `test_altin.py` | 1 test, 8 sets, 178 documents | Verdict, missed BLOCKER and false BLOCKER are locked |
 
 GitHub Actions runs these tests on Python 3.10 and 3.13 (the Ubuntu 26.04 image has no 3.9); it was also tested locally on
@@ -399,6 +417,7 @@ explanation, then Sınaç measures.
 
 | Version | Date | Change |
 |---|---|---|
+| v2.2.0 | 1 Dec 2026 | French preparation and poster/worksheet mode (`references/fransizca-hazirlik.md`, `references/fransizca-afis.md`, `assets/fransizca-*.md`, `scripts/fransizca_hazirlik.py`); fix `None + 1` crash and line-identity collision in PDF list/text scanning |
 | v2.1.1 | 23 Nov 2026 | Fixes from the test report: unit/kg doses, dose arithmetic in prose and tables, lab-conversion pairing, patient-identity variants, false ENGELs on historical figures and teaching examples, speed. See "v2.1.1 test and fix" |
 | v2.1.0 | 22 Nov 2026 | Language-aware field detection (Turkish and English), field groups, new health rules. Changes below |
 | v2.0.1 | 22 Nov 2026 | CI: Python 3.10 and 3.13 (the GitHub Ubuntu 26.04 image has no 3.9); code unchanged |

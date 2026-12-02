@@ -569,6 +569,7 @@ POPPLER = all(shutil.which(x) for x in ("pdftotext", "pdfimages", "pdftoppm", "p
 @unittest.skipUnless(POPPLER, "poppler yok")
 class S13S14Pdf(unittest.TestCase):
     def setUp(self):
+        import json
         import pdf_uret
         self.pdf_uret = pdf_uret
         self.dizin = tempfile.mkdtemp()
@@ -945,6 +946,76 @@ class V5KisaMetinVeEtiket(Temel):
         """%20 payı beklenen doza göre ölçülür: 6000 yerine 7500 (%25 fazla) ENGEL; 300 yerine 250 UYARI kalır."""
         self.dz("20 kg çocuğa 15 mg/kg ile 250 mg verilir.", "UYARI", self.K)
         self.ag("Heparin bolusu 80 ünite/kg, 75 kg hasta için 7500 ünite eder.", "ENGEL", self.K)
+
+
+class V6PdfMetinListeVeSatirKimligi(unittest.TestCase):
+    """PDF metni ardışık liste maddeleri içerebilir (TypeError çıkmamalı; çoklu PDF hataları birbirini ezmemeli)."""
+
+    def test_pdf_metin_ardisik_liste_cokmez_ve_hesap_yakalar(self):
+        # Fransızca yemek tarifinde 350 g + ardışık liste maddeleri (SOL-DEGERLENDIRME-U06 s. 67 regresyonu)
+        s_temiz = o.denetle(
+            FM + "# Tarif\n\nMenemen tarifi.\n",
+            pdf_metin="- Malzeme: 350 g patlıcan\n- İkinci adım: tuz ekle\n",
+        )
+        self.assertEqual([b for b in s_temiz["bulgular"] if b["duzey"] == "ENGEL"], [])
+
+        # PDF metninde ardışık iki liste maddesine bölünmüş yanlış doz hesabı yakalanır ve satir=None kalır
+        s_hata = o.denetle(
+            FM + "# Protokol\n\nKısa özet.\n",
+            pdf_metin="- Weight: a 30 kg dog.\n- Lidocaine CRI at 2 mg/kg/h gives 90 mg/h.\n",
+        )
+        engeller = [b for b in s_hata["bulgular"] if b["duzey"] == "ENGEL" and b["kural"] == "doz_aritmetigi"]
+        self.assertEqual(len(engeller), 1)
+        self.assertEqual(engeller[0]["kaynak"], "pdf")
+        self.assertIsNone(engeller[0]["satir"])
+
+    def test_pdf_coklu_satir_hatalari_birbirini_susturmaz_ve_md_susturmasi_sizmaz(self):
+        # İlk satırdaki KG_HESAP hatası rapor_satir kümesine girince, sonraki satırdaki kg_yapisal hatasını yutmamalı;
+        # md 1. satırdaki satır susturması PDF'teki 1. satırı susturmamalı.
+        md = FM + "Parasetamol 5,0 mg <!-- sinac: yoksay — öğretici yanlış yazım örneği -->\n"
+        pdf_m = "20 kg × 10 mg/kg = 500 mg.\n\nA 30 kg child on 15 mg/kg/dose receives 900 mg.\n"
+        s = o.denetle(md, pdf_metin=pdf_m)
+        pdf_engeller = [b for b in s["bulgular"] if b["kaynak"] == "pdf" and b["duzey"] == "ENGEL"]
+        self.assertEqual(len(pdf_engeller), 2, msg=pdf_engeller)
+        self.assertTrue(all(b["satir"] is None for b in pdf_engeller))
+
+    def test_none_nolu_dogrudan_birim_cagrisi_guvenli(self):
+        c = {
+            "satirlar": [
+                {"no": None, "tam": "Weight: 30 kg dog.", "gor": "Weight: 30 kg dog.", "kod": False, "ham": "- Weight: 30 kg dog."},
+                {"no": None, "tam": "Dose 2 mg/kg/h gives 90 mg/h.", "gor": "Dose 2 mg/kg/h gives 90 mg/h.", "kod": False, "ham": "- Dose 2 mg/kg/h gives 90 mg/h."},
+            ],
+            "satir_dili": {},
+            "belge_dili": "en",
+            "_dz": None,
+        }
+        self.assertEqual(o.liste_bloklari(c), [])
+        self.assertEqual(o.onceki_birimle_birlesik(c), [])
+
+    def test_gercek_pdf_ardisik_liste_ve_doz(self):
+        import shutil as _sh
+        if not all(_sh.which(x) for x in ("pdftotext", "pdfimages", "pdftoppm")):
+            self.skipTest("poppler yok")
+        import json
+        import pdf_uret
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        md = os.path.join(d, "u6.md")
+        pdf = os.path.join(d, "u6.pdf")
+        with open(md, "w", encoding="utf-8") as f:
+            f.write(FM + "# Unite 6\n\nBonjour /bonjur/ Merhaba.\n\n## Kendini dene\n\n1. Soru? ____\n")
+        sayfa = [
+            (11, "- Weight: a 30 kg dog.", 720),
+            (11, "- Lidocaine CRI at 2 mg/kg/h gives 90 mg/h.", 700),
+        ]
+        with open(pdf, "wb") as f:
+            f.write(pdf_uret.pdf([sayfa]))
+        cikti = io.StringIO()
+        with contextlib.redirect_stdout(cikti), contextlib.redirect_stderr(io.StringIO()):
+            kod = o.main([md, "--pdf", pdf, "--json"])
+        self.assertEqual(kod, 1)
+        veri = json.loads(cikti.getvalue())
+        self.assertTrue(any(b["kural"] == "doz_aritmetigi" and b["kaynak"] == "pdf" for b in veri["bulgular"]))
 
 
 if __name__ == "__main__":

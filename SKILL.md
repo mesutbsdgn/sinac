@@ -1,10 +1,10 @@
 ---
 name: sinac
-description: "Sınaç — ders notu, konu anlatımı, rehber, çalışma kâğıdı, ezber/kelime listesi ve öğrenci PDF'ini (Türkçe ya da İngilizce) kanıta dayalı 8 boyutlu ölçekle denetler (doğruluk, hedef uyumu, seviye, ezber ve kavrama, okunaklılık, sıra ve akış, kendini sınama, verimlilik) ve üç durumlu karar verir (yayına engel var / denetim eksik / uygun), bulguları satır numarasıyla gösterir. Belgenin dilini, bilim dalını (32 alan: tıp ve 7 sağlık dalı, psikoloji, matematik, fen, mühendislik, bilgisayar, hukuk, iktisat, tarih, ilahiyat, edebiyat, yabancı dil…) ve biçimini kendisi tanır. Sağlıkta doz yazımı (5,0 mg), doz hesabı, ISMP kısaltmaları, hasta kimliği ve TC no alandan bağımsız denetlenir. Audits Turkish or English study notes and teaching PDFs: use when asked to check, audit or score lecture notes or a vocabulary list; 'ders notumu denetle', 'bu PDF öğretir mi', 'Sınaç'."
-version: "2.1.1"
+description: "Sınaç — ders notu, konu anlatımı, rehber, çalışma kâğıdı, ezber/kelime listesi ve öğrenci PDF'ini (Türkçe ya da İngilizce) kanıta dayalı 8 boyutlu ölçekle denetler (doğruluk, hedef uyumu, seviye, ezber ve kavrama, okunaklılık, sıra ve akış, kendini sınama, verimlilik) ve üç durumlu karar verir (yayına engel var / denetim eksik / uygun), bulguları satır numarasıyla gösterir. Belgenin dilini, bilim dalını (32 alan: tıp ve 7 sağlık dalı, psikoloji, matematik, fen, mühendislik, bilgisayar, hukuk, iktisat, tarih, ilahiyat, edebiyat, yabancı dil…) ve biçimini kendisi tanır. Sağlıkta doz yazımı (5,0 mg), doz hesabı, ISMP kısaltmaları, hasta kimliği ve TC no alandan bağımsız denetlenir. Fransızca belge, pano ve sınıf fişi üretirken hazırlık/afiş rehberi ve şablon sunar. Audits study notes and teaching PDFs: use when asked to check, audit or score lecture notes; 'ders notumu denetle', 'bu PDF öğretir mi', 'Fransızca pano/fiş hazırla', 'Sınaç'."
+version: "2.2.0"
 metadata:
   author: mesutbsdgn
-  tags: [education, teaching-materials, medical-education, quality-check, turkish]
+  tags: [education, teaching-materials, medical-education, quality-check, turkish, french]
 ---
 
 # Sınaç
@@ -63,6 +63,36 @@ yanılabilir; kullanıcıya söyle, `alan:` ile düzelt. İngilizce belgede uyar
 susturması için kural adı yazma. Kod çiti (```) içindeki susturma yorumu sayılmaz. Sağlık ENGEL'ini susturmayı kendin önerme; kullanıcı açıkça "öğretici yanlış örnek"
 derse öner.
 
+## Fransızca hazırlık ve afiş kipi (yalnız Fransızca belge/pano/fiş üretilirken)
+
+Denetçi çekirdeği (`ogretim_denetim.py`) değişmez; kullanıcı **yeni bir Fransızca ders notu, konu/ünite panosu, DELF
+çalışması, butik e-kitap bölümü ya da sınıf etkinlik/oyun fişi rehberi** hazırlanmasını istediğinde bu hazırlık hattı
+devreye girer:
+
+1. **Rehberleri oku:** genel hazırlık için `references/fransizca-hazirlik.md`, afiş/pano ve resimli sınıf fişi (*Jeu de
+   plateau*) işleri için ayrıca `references/fransizca-afis.md` dosyasını oku.
+2. **Mevcut ürünleri tara (mükerrerlik kapısı):** yeni belge açmadan önce proje ağacında eş konu/ürün var mı bak;
+   varsa yenisini açma, mevcut belgeyi güncelle ya da ondan beslen (12 butik e-kitabı A/B/C kalite katmanına göre süz;
+   Canva PDF'lerinde `<0000>` `i` düşmesi ve Türkçe noktalı `İ` tuzaklarına dikkat et):
+   ```bash
+   python3 <beceri kökü>/scripts/fransizca_hazirlik.py --ara "<konu>" --proje-kok <fransizca-proje-koku>
+   ```
+3. **Şüpheli dil kuralını doğrula (son çare, ajan katmanında):** kitaplar çelişiyorsa ya da mutlak kural yazılacaksa
+   yalnız birincil Fransızca kaynaklardan (Académie française, BDL/OQLF, Larousse, Le Robert, FEI DELF ızgaraları)
+   doğrula; betikler ağsız kalır, kişisel/öğrenci verisi dış aramaya çıkmaz.
+4. **Şablonla kur:** yatay/dikey konu-ünite panosu için `assets/fransizca-pano-sablon.md`, resimli sınıf fişinden
+   cevaplı çalışma rehberi için `assets/fransizca-fis-rehber-sablon.md` (yılan kare kaymalarını `N (tahtada M)` ile
+   eşle, bozuk Fransızcayı onar), sıfırdan illüstrasyonlu *Jeu de plateau XL* oyun afişi için
+   `assets/fransizca-oyun-afisi-sablon.md`, sunucu/harita/sahne tabanlı *Activité orale XL* afişi için
+   `assets/fransizca-etkinlik-afisi-sablon.md` + `assets/afis-gorsel/` + `scripts/fransizca_afis_uret.py` (Playwright
+   Chromium ile 3B parlak kapsül + metinsiz illüstrasyon katmanı; düz beyaz tablo üretme) kullan.
+5. **Ön-kontrol + Sınaç ölçümü:** taslağı teslim etmeden önce hem ev stili ön-kontrolünü hem 8 boyutlu Sınaç kapısını
+   çalıştır; PDF üretildiyse sayfa görüntülerini gözle denetle:
+   ```bash
+   python3 <beceri kökü>/scripts/fransizca_hazirlik.py BELGE.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi] [--pdf BELGE.pdf]
+   python3 <beceri kökü>/scripts/ogretim_denetim.py BELGE.md [--pdf BELGE.pdf] --alan dil --dil fr --json
+   ```
+
 ## Kesin kurallar
 
 - **Sağlık en sıkı kısımdır.** ENGEL'leri yumuşatma, kendiliğinden düzeltme: satırıyla kullanıcıya göster. Betik dozun
@@ -90,9 +120,18 @@ derse öner.
 ## Dosyalar
 
 `references/ogretim.md` (ölçek, karar modeli, alan tabloları) · `references/ogretim-alanlari.json` (32 profil) ·
-`scripts/ogretim_denetim.py` · testler: `scripts/test_ogretim_denetim.py`, `scripts/test_ozellikler.py` (gerçek PDF
-dahil), `scripts/test_karsi_ornekler.py` + `scripts/tests/karsi_ornekler.json` (GPT-6.1 Sol, Qwen4 Max, Fable 5.2 ve
-Gemini 4 Argon ve GPT-6.2 Astra incelemelerinden 211 karşı örnek) · `scripts/test_f3.py` (dil ve alan tespiti), `scripts/test_altin.py` (3 altın küme, 75 belge) · `eval.md` (son okuma) · `docs/kanitlar.md` (kanıt, açılamayan kaynaklar, inceleme özeti).
+`references/fransizca-hazirlik.md` ve `references/fransizca-afis.md` (Fransızca hazırlık ve afiş/fiş metodu) ·
+`assets/fransizca-pano-sablon.md`, `assets/fransizca-fis-rehber-sablon.md`, `assets/fransizca-oyun-afisi-sablon.md` ve
+`assets/fransizca-etkinlik-afisi-sablon.md` + `assets/afis-gorsel/` (pano, sınıf fişi rehberi, illüstrasyonlu *Jeu de
+plateau XL* ve *Activité orale XL* afiş şablonları) ·
+`scripts/ogretim_denetim.py` · `scripts/fransizca_hazirlik.py` (salt okunur kaynak tarama + Fransızca ön-kontrol) ·
+`scripts/fransizca_afis_uret.py` (Playwright Chromium / WeasyPrint A4 afiş derleyicisi) ·
+testler: `scripts/test_ogretim_denetim.py`, `scripts/test_ozellikler.py` (gerçek PDF dahil),
+`scripts/test_karsi_ornekler.py` + `scripts/tests/karsi_ornekler.json` (GPT-6.1 Sol, Qwen4 Max, Fable 5.2, Gemini 4
+Argon ve GPT-6.2 Astra incelemelerinden 211 karşı örnek), `scripts/test_f3.py` (dil ve alan tespiti),
+`scripts/test_sinama.py` (v2.1.1–2.2.0 sınama ve PDF satır kimliği), `scripts/test_fransizca_hazirlik.py` +
+`scripts/tests/fransizca_karsi_ornekler.json` (Fransızca hazırlık, afiş/fiş kuralları, 3 şablon ve 24 kör karşı örnek),
+`scripts/test_altin.py` (8 küme, 178 belge) · `eval.md` (son okuma) · `docs/kanitlar.md` (kanıt, açılamayan kaynaklar, inceleme özeti).
 
 ## English summary
 
@@ -101,7 +140,6 @@ evidence-based scale and returns one of three verdicts (blocked / audit incomple
 and rule IDs. It guesses the language per unit (paragraph, list item, table row), detects the field (32 fields, 4 groups)
 and format, and always runs patient-safety checks (dose writing such as "5.0 mg", dose and unit-conversion arithmetic,
 ISMP abbreviations, patient identity) when drugs or doses appear. In English units "1,000 mg" is a thousands separator.
-Output fields `belge_dili` (document language) and `grup` (field group) are reported. Warning and suggestion messages
-are in Turkish. It checks writing and structure, not clinical or factual correctness; field detection is lexicon-based and
-can be wrong for health sub-fields and mixed documents (override with `alan:` or `--alan`). Full documentation:
-`README.en.md`.
+For French teaching materials, Sınaç also provides a separate preparation and poster/worksheet mode
+(`references/fransizca-hazirlik.md`, `references/fransizca-afis.md`, `assets/fransizca-*.md`, `scripts/fransizca_hazirlik.py`)
+without altering the core auditor. Full documentation: `README.en.md`.

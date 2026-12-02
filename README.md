@@ -6,7 +6,7 @@
 
 ### Ders notunu sınar: doğru mu, öğretir mi, yayınlanabilir mi?
 
-![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Claude%20skill-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-261%20test%20%2B%20211%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Claude%20skill-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-294%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
@@ -27,6 +27,7 @@ Belgenin **bilim dalını** ve **görsel/sözel biçimini** kendisi tanır; tıp
 - [Öteki alanlardan örnekler](#öteki-alanlardan-örnekler)
 - [Alan tespiti ve iki dil](#alan-tespiti-ve-iki-dil)
 - [Kullanım](#kullanım)
+- [Fransızca hazırlık ve afiş kipi](#fransızca-hazırlık-ve-afiş-kipi)
 - [Kurulum](#kurulum)
 - [Nasıl sınandı](#nasıl-sınandı)
 - [Kanıt](#kanıt)
@@ -298,6 +299,22 @@ Claude'da doğal dille ya da adıyla: "Sınaç, bu farmakoloji notumu denetle", 
 İlaç 5,0 mg <!-- sinac: yoksay — öğretici yanlış örnek; doğrusu altında -->
 ```
 
+## Fransızca hazırlık ve afiş kipi
+
+v2.2.0 ile Sınaç'a denetçi çekirdeğine dokunmayan ayrı bir **Fransızca hazırlık ve afiş/fiş kipi** eklendi. Yeni bir
+Fransızca ders notu, konu/ünite panosu, DELF çalışması ya da resimli sınıf oyun fişinden (*Jeu de plateau*) cevaplı
+çalışma rehberi üretilirken ajan şu hattı izler:
+
+- **Rehberler:** [`references/fransizca-hazirlik.md`](references/fransizca-hazirlik.md) (kaynak haritası, 12 butik e-kitap için 3 katmanlı süzgeç ve CMap/imla uyarıları, iki kanal ayrımı, birincil Fransızca kaynaklardan doğrulama, 8 öğrenme ilkesi + ev stili) ve [`references/fransizca-afis.md`](references/fransizca-afis.md) (3 afiş/pano arketipi, KİM–FİİL–GERİSİ renk sözlüğü, tablo/sütun kuralları, yılan kare numarası ve kaynak dil onarımı).
+- **Hazır şablonlar:** [`assets/fransizca-pano-sablon.md`](assets/fransizca-pano-sablon.md) (yatay konu/ünite panosu), [`assets/fransizca-fis-rehber-sablon.md`](assets/fransizca-fis-rehber-sablon.md) (resimli sınıf fişi → cevaplı çalışma rehberi), [`assets/fransizca-oyun-afisi-sablon.md`](assets/fransizca-oyun-afisi-sablon.md) (illüstrasyonlu yatay *Jeu de plateau XL* oyun afişi) ve [`assets/fransizca-etkinlik-afisi-sablon.md`](assets/fransizca-etkinlik-afisi-sablon.md) (illüstrasyonlu *Activité orale XL* tematik sahne/harita afişi).
+- **Salt okunur kaynak tarama, ön-kontrol ve Chromium afiş derleyici betikleri**:
+
+```bash
+python3 scripts/fransizca_hazirlik.py --ara "parce que" --proje-kok <fransizca-proje-koku>
+python3 scripts/fransizca_afis_uret.py AFIS.md --cikti AFIS.pdf --png AFIS.png
+python3 scripts/fransizca_hazirlik.py AFIS.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi] [--pdf AFIS.pdf]
+```
+
 ## Kurulum
 
 ```bash
@@ -308,7 +325,7 @@ Python 3.9+, yalnız standart kütüphane, ağ yok. PDF ölçümü için isteğe
 
 ## Nasıl sınandı
 
-**Testler:** 261 test (211 karşı örnek ve 8 altın/sınama kümesi dahil), hepsi geçiyor.
+**Testler:** 294 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil), hepsi geçiyor.
 
 | Dosya | Sayı | Kapsam |
 |---|---|---|
@@ -316,7 +333,8 @@ Python 3.9+, yalnız standart kütüphane, ağ yok. PDF ölçümü için isteğe
 | `test_ozellikler.py` | 38 test | Gerçek üretilmiş PDF'lerle yazı boyu, vektör çizim, boş sayfa, PDF içeriği; `--duzelt`, kodlama, susturma, maskeleme, ReDoS |
 | `test_f3.py` | 89 test | Birim dil tahmini, dile duyarlı eşleştirme, sözlük, alan grupları, yeni kurallar |
 | `test_karsi_ornekler.py` | 1 test, 211 karşı örnek | Regresyon kümesi |
-| `test_sinama.py` | 71 test | v2.1.1: ünite dozları, düzyazı ve tablo doz hesabı, lab eşleme, hasta kimliği, öğretici örnek, hız |
+| `test_sinama.py` | 75 test | v2.1.1–2.2.0: ünite dozları, düzyazı ve tablo doz hesabı, lab eşleme, hasta kimliği, öğretici örnek, PDF liste/satır kimliği, hız |
+| `test_fransizca_hazirlik.py` | 29 test, 24 kör karşı örnek | Fransızca kaynak tarama, noktalı `İ`, HTML/Markdown ve çok satırlı CSS kuralları, yılan tahta ve sahne afişi kontrolleri, 4 şablon |
 | `test_altin.py` | 1 test, 8 küme, 178 belge | Karar, kaçan ENGEL ve yanlış ENGEL kilitli |
 
 GitHub Actions bu testleri Python 3.10 ve 3.13'te çalıştırır (Ubuntu 26.04 imajında 3.9 yok); Python 3.9.6'da yerelde sınandı.
@@ -367,6 +385,7 @@ Sınaç dil sadeleştirmez; o iş kardeş becerisi [Durulaç](https://github.com
 
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v2.2.0 | 1 Ara 2026 | Fransızca hazırlık ve afiş/sınıf fişi metodu (`references/fransizca-hazirlik.md`, `references/fransizca-afis.md`, `assets/fransizca-*.md`, `scripts/fransizca_hazirlik.py`); PDF metin taramasında ardışık liste `None + 1` çökmesi ve satır kimliği düzeltmesi |
 | v1.0.0 | 22 Kas 2026 | İlk yayın. Durulaç'ın `+ogretim` kipinden (v1.7–1.9) ayrı beceri olarak çıkarıldı, Sınaç adını aldı |
 | v2.1.0 | 22 Kas 2026 | Dile duyarlı alan tespiti (Türkçe ve İngilizce), alan grupları, yeni sağlık kuralları. Değişiklikler aşağıda |
 | v2.1.1 | 23 Kas 2026 | Sınama bulgularının düzeltmesi: ünite/kg dozları, düzyazıda ve tabloda doz hesabı, lab dönüşümü eşlemesi, hasta kimliği varyantları, tarihî kişi ve öğretici örnek yanlış ENGEL'leri, hız. Ölçüm: [v2.1.1 sınaması](#v211-sınaması-ve-düzeltmesi-23-kasım-2026) |
