@@ -305,10 +305,11 @@ v2.2.0 ile Sınaç'a denetçi çekirdeğine dokunmayan ayrı bir **Fransızca ha
 Fransızca ders notu, konu/ünite panosu, DELF çalışması ya da resimli sınıf oyun fişinden (*Jeu de plateau*) cevaplı
 çalışma rehberi üretilirken ajan şu hattı izler:
 
-- **Kaynak politikası:** kitap adı verilmese de sıra bellidir: hocanın kalıp dosyası, yerel gramer kitapları, ders
+- **Kaynak politikası:** kitap adı verilmese de sıra bellidir: verilmiş düzeltmeler, yerel gramer kitapları, ders
   kitapları, yalnız doğrulama için birincil Fransızca siteler, en son `✍️` işaretli ajan cümlesi.
   `scripts/fransizca_kaynak.py` kullanıcının diskindeki `.md` kitaplığını arar ve belgedeki her cümle için kitap/sayfa
-  dökümü çıkarır (ağsız; kitap metni depoda yoktur).
+  dökümü çıkarır (ağsız; kitap metni depoda yoktur). Sistem sormadan karar verir; sonradan verilen düzeltmeler
+  (`--duzeltme-ekle`) hatırlanır ve yinelenirse yakalanır.
 - **Rehberler:** [`references/fransizca-hazirlik.md`](references/fransizca-hazirlik.md) (kaynak haritası, 12 butik e-kitap için 3 katmanlı süzgeç ve CMap/imla uyarıları, iki kanal ayrımı, birincil Fransızca kaynaklardan doğrulama, 8 öğrenme ilkesi + ev stili) ve [`references/fransizca-afis.md`](references/fransizca-afis.md) (3 afiş/pano arketipi, KİM–FİİL–GERİSİ renk sözlüğü, tablo/sütun kuralları, yılan kare numarası ve kaynak dil onarımı).
 - **Hazır şablonlar:** [`assets/fransizca-pano-sablon.md`](assets/fransizca-pano-sablon.md) (yatay konu/ünite panosu), [`assets/fransizca-fis-rehber-sablon.md`](assets/fransizca-fis-rehber-sablon.md) (resimli sınıf fişi → cevaplı çalışma rehberi), [`assets/fransizca-oyun-afisi-sablon.md`](assets/fransizca-oyun-afisi-sablon.md) (illüstrasyonlu yatay *Jeu de plateau XL* oyun afişi) ve [`assets/fransizca-etkinlik-afisi-sablon.md`](assets/fransizca-etkinlik-afisi-sablon.md) (illüstrasyonlu *Activité orale XL* tematik sahne/harita afişi).
 - **Salt okunur kaynak tarama, ön-kontrol ve Chromium afiş derleyici betikleri**:
@@ -389,6 +390,7 @@ Sınaç dil sadeleştirmez; o iş kardeş becerisi [Durulaç](https://github.com
 
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v2.3.1 | 3 Ara 2026 | Sormadan karar verme ve düzeltme defteri (`--duzeltme-ekle`). Qwen4 Max incelemesinden doğrulanan hatalar: hikâye oyunu bulgularında satır numarası, bitişik yinelemede yanlış alarm, rapor yazılamayınca çökme, geçersiz `turkce:` değeri; belge ve Fransızca içerik düzeltmeleri |
 | v2.3.0 | 3 Ara 2026 | Fransızca hikâyeli oyun afişi (`assets/fransizca-hikaye-oyunu-sablon.md` + 13 illüstrasyon), 29 konuluk oyun ve görsel rehberi, sağlayıcıdan bağımsız görsel üretimi (`scripts/gorsel_uret.py`), kaynak politikası ve kitaplık araması (`scripts/fransizca_kaynak.py`). Denetçi çekirdeği değişmedi |
 | v2.2.0 | 1 Ara 2026 | Fransızca hazırlık ve afiş/sınıf fişi metodu (`references/fransizca-hazirlik.md`, `references/fransizca-afis.md`, `assets/fransizca-*.md`, `scripts/fransizca_hazirlik.py`); PDF metin taramasında ardışık liste `None + 1` çökmesi ve satır kimliği düzeltmesi |
 | v1.0.0 | 22 Kas 2026 | İlk yayın. Durulaç'ın `+ogretim` kipinden (v1.7–1.9) ayrı beceri olarak çıkarıldı, Sınaç adını aldı |

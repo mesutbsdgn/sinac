@@ -44,6 +44,8 @@ def md_den_html(md_yol: Path, turkce: str | None = None) -> tuple[dict[str, str]
     )
     baslik = meta.get("baslik", md_yol.stem)
     secim = (turkce or meta.get("turkce", "var")).strip().lower()
+    if secim not in ("var", "yok"):
+        raise ValueError(f"turkce alanı 'var' ya da 'yok' olmalı: {secim!r}")
     gizle = TURKCE_GIZLE if secim == "yok" else ""
     tam_html = (
         "<!DOCTYPE html><html lang='tr'><head><meta charset='utf-8'>"

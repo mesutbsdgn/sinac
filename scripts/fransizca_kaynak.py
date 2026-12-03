@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Yerel Fransızca kitaplığında kalıp ve konu arar; belgedeki cümlelerin kaynağını dökümler. Salt okunur, ağsız.
+"""Yerel Fransızca kitaplığında kalıp ve konu arar; belgedeki cümlelerin kaynağını dökümler. Ağsız; kitaplara yazmaz.
 
 Kitap metinleri depoya kopyalanmaz: betik, kullanıcının diskindeki `.md` kitaplığını her çalışmada yerinde okur.
 
@@ -8,6 +8,9 @@ Kullanım:
   python3 scripts/fransizca_kaynak.py --konu "olumsuzluk ne pas aimer"
   python3 scripts/fransizca_kaynak.py --kalip "Comment tu t'appelles"
   python3 scripts/fransizca_kaynak.py --belge AFIS.md [--rapor AFIS.kaynak.md]
+  python3 scripts/fransizca_kaynak.py --duzeltme-ekle "yanlış biçim" "doğru biçim"
+
+Tek yazdığı dosya düzeltme defteridir (<kök>/_SISTEM/hoca-duzeltmeleri.tsv), o da yalnız --duzeltme-ekle ile.
 
 Kitaplık kökü sırasıyla: --proje-kok, SINAC_FRANSIZCA_KOK, beceri kökündeki yerel-kaynak.json ({"kok": …, "hoca": …}).
 Çıkış: 0 tamam · 2 kullanım/kaynak hatası · 3 belgede kaynakta bulunamayan cümle var.
@@ -18,6 +21,7 @@ değildir (kitaplıkta yok ya da OCR bozmuş olabilir); hocaya ya da birincil ka
 from __future__ import annotations
 
 import argparse
+import datetime
 import html
 import json
 import os
@@ -29,6 +33,7 @@ from pathlib import Path
 BECERI = Path(__file__).resolve().parent.parent
 YEREL_AYAR = BECERI / "yerel-kaynak.json"
 HOCA_VARSAYILAN = "_SISTEM/hoca-kaliplari.md"
+DUZELTME_VARSAYILAN = "_SISTEM/hoca-duzeltmeleri.tsv"
 # (klasör, katman): küçük katman önce gösterilir
 KLASORLER = (
     ("KITAPLIK/03_GRAMER", "kural"),
@@ -87,7 +92,7 @@ def _sayfalar(dosya: Path):
         yield sayfa, bas, "\n".join(tampon)
 
 
-def kitaplik_oku(kok: Path, hoca: Path | None = None) -> list:
+def kitaplik_oku(kok: Path, hoca: Path | None = None, duzeltmeler: list = ()) -> list:
     parcalar = []
 
     def ekle(dosya: Path, kitap: str, katman: str):
@@ -100,6 +105,9 @@ def kitaplik_oku(kok: Path, hoca: Path | None = None) -> list:
 
     if hoca and hoca.is_file():
         ekle(hoca, "Hocanın kalıpları", "hoca")
+    for no, (_, dogru, _t) in enumerate(duzeltmeler, 1):
+        parcalar.append({"kitap": "Hoca düzeltmesi", "katman": "hoca", "dosya": DUZELTME_VARSAYILAN, "sayfa": None,
+                         "satir": no + 1, "metin": dogru, "duz": f" {duz(dogru)} "})
     for klasor, katman in KLASORLER:
         taban = kok / klasor
         if not taban.is_dir():
@@ -155,6 +163,41 @@ def konu_ara(parcalar: list, sorgu: str, limit: int = 8) -> list:
     return [{"yer": x[4], "ornek": x[5]} for x in sonuc[:limit]]
 
 
+def duzeltme_oku(yol: Path) -> list:
+    """[(yanlış, doğru, tarih)]; dosya yoksa boş."""
+    if not yol.is_file():
+        return []
+    satirlar = (s.split("\t") for s in yol.read_text(encoding="utf-8").splitlines() if not s.startswith("#"))
+    return [(s[0], s[1], s[2] if len(s) > 2 else "") for s in satirlar if len(s) > 1 and s[0] and s[1]]
+
+
+def duzeltme_ekle(yol: Path, yanlis: str, dogru: str, tarih: str | None = None) -> None:
+    """Aynı yanlışın eski kaydı ve yeni kararla ters düşen kayıt silinir: son söz geçerlidir."""
+    yanlis, dogru = (" ".join(x.split()) for x in (yanlis, dogru))
+    if not yanlis or not dogru or yanlis == dogru:
+        raise ValueError("yanlış ve doğru biçim dolu ve birbirinden farklı olmalı")
+    kalan = [k for k in duzeltme_oku(yol) if k[0] != yanlis and k[0] != dogru]
+    kalan.append((yanlis, dogru, tarih or datetime.date.today().isoformat()))
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text("# yanlış\tdoğru\ttarih\n" + "".join("\t".join(k) + "\n" for k in kalan), encoding="utf-8")
+
+
+def yinelenen_hatalar(metin: str, duzeltmeler: list) -> list:
+    """Daha önce düzeltilmiş biçimlerden belgede yine geçenler."""
+    gorunen = html.unescape(re.sub(r"<!--.*?-->|<style\b.*?</style>|<[^>]+>", " ", metin, flags=re.S | re.I))
+    gorunen = " ".join(gorunen.split())
+    bulunan = []
+    for yanlis, dogru, _ in duzeltmeler:
+        if duz(yanlis) == duz(dogru):  # yalnız noktalama, büyük harf ya da boşluk düzeltmesi
+            var = yanlis in gorunen.replace(dogru, " ")
+        else:
+            kalan = re.sub(rf"(?<!\S){re.escape(duz(dogru))}(?!\S)", "|", duz(gorunen))  # bitişik yinelemeler dahil
+            var = bool(duz(yanlis)) and f" {duz(yanlis)} " in f" {kalan} "
+        if var:
+            bulunan.append((yanlis, dogru))
+    return bulunan
+
+
 def belge_cumleleri(metin: str) -> list:
     """Belgedeki Fransızca cümleler. Ön bilgi, stil, yorum, silinebilir Türkçe katman ve okunuş atılır."""
     metin = re.sub(r"\A---\n.*?\n---\n", "", metin, flags=re.S)
@@ -201,7 +244,9 @@ def main(argv=None) -> int:
     is_.add_argument("--konu", help="Konu sözcükleri (Türkçe ya da Fransızca)")
     is_.add_argument("--kalip", help="Fransızca kalıp ya da cümle")
     is_.add_argument("--belge", type=Path, help="Cümlelerinin kaynağı dökümlenecek belge")
+    is_.add_argument("--duzeltme-ekle", nargs=2, metavar=("YANLIŞ", "DOĞRU"), help="Verilen düzeltmeyi deftere yaz")
     ap.add_argument("--proje-kok")
+    ap.add_argument("--duzeltmeler", type=Path, help="Düzeltme defteri (varsayılan: <kök>/_SISTEM/hoca-duzeltmeleri.tsv)")
     ap.add_argument("--hoca", type=Path, help="Hocanın kendi kalıp dosyası (.md); en önce bu okunur")
     ap.add_argument("--rapor", type=Path, help="--belge dökümünü bu dosyaya yaz")
     ap.add_argument("--limit", type=int, default=8)
@@ -217,7 +262,17 @@ def main(argv=None) -> int:
     if a.hoca and not a.hoca.is_file():
         print(f"hoca dosyası yok: {a.hoca}", file=sys.stderr)
         return 2
-    parcalar = kitaplik_oku(kok, hoca)
+    defter = a.duzeltmeler or kok / DUZELTME_VARSAYILAN
+    if a.duzeltme_ekle:
+        try:
+            duzeltme_ekle(defter, *a.duzeltme_ekle)
+        except (OSError, ValueError) as e:
+            print(f"düzeltme yazılamadı: {e}", file=sys.stderr)
+            return 2
+        print(f"Kaydedildi: {a.duzeltme_ekle[0]} → {a.duzeltme_ekle[1]} ({defter})")
+        return 0
+    duzeltmeler = duzeltme_oku(defter)
+    parcalar = kitaplik_oku(kok, hoca, duzeltmeler)
     if not parcalar:
         print("Kitaplıkta okunacak .md bulunamadı.", file=sys.stderr)
         return 2
@@ -246,7 +301,8 @@ def main(argv=None) -> int:
         print("\n".join(s["yerler"]))
         return 0
     try:
-        cumleler = belge_cumleleri(a.belge.read_text(encoding="utf-8"))
+        metin = a.belge.read_text(encoding="utf-8")
+        cumleler = belge_cumleleri(metin)
     except (OSError, UnicodeError) as e:
         print(f"belge okunamadı: {e}", file=sys.stderr)
         return 2
@@ -255,10 +311,17 @@ def main(argv=None) -> int:
     print(f"{len(satirlar)} cümle · geçiyor {len(satirlar) - len(yok)} · bulunamadı {len(yok)}")
     for s in yok:
         print(f"  ? {s['cumle']}")
+    yinelenen = yinelenen_hatalar(metin, duzeltmeler)
+    for yanlis, dogru in yinelenen:
+        print(f"  DÜZELTİLMİŞ HATA YİNELENDİ: {yanlis} → {dogru}")
     if a.rapor:
-        rapor_yaz(a.belge.name, satirlar, a.rapor)
+        try:
+            rapor_yaz(a.belge.name, satirlar, a.rapor)
+        except OSError as e:
+            print(f"rapor yazılamadı: {e}", file=sys.stderr)
+            return 2
         print(f"Rapor: {a.rapor}")
-    return 3 if yok else 0
+    return 3 if yok or yinelenen else 0
 
 
 if __name__ == "__main__":

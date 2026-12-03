@@ -32,12 +32,12 @@ Afiş, pano ve etkinlik kâğıdı için: hangi konuya hangi oyun, hangi görsel
 | Yakın gelecek, plan | Boş ajandayı doldur; ortak zaman bul | Hafta panosu, etkinlik simgeleri | *Je vais nager.* |
 | Dönüşlü fiiller | Pandomim: yap, arkadaşın söylesin | Sabah rutininin kareleri | *Je me lève.* |
 | Kısmi tanımlık, miktar | Tarif kartıyla alışveriş sepeti kurma | Malzemeler ve ölçü kapları | *Il faut du lait.* |
-| Karşılaştırma | Kart savaşı: hangisi daha…? | Aynı ölçekte yan yana iki varlık | *plus grand que* |
+| Karşılaştırma (A2) | Kart savaşı: hangisi daha…? | Aynı ölçekte yan yana iki varlık | *plus grand que* |
 | Davet, kabul, ret | Dallanan senaryo yolu | Davetiye, iki farklı yüz ifadesi | *Désolé, je ne peux pas.* |
 | Ulaşım, yolculuk | Bilet topla, rotayı tamamla | Taşıtlar ve duraklı metinsiz harita | *Je prends le train.* |
-| Meslekler | Sessiz canlandırma; *Qui suis-je ?* | Aleti ve ortamıyla çalışan kişi | *Je suis infirmière.* |
-| Bağıl zamirler (*qui, que, où*) | Tanımla-tahmin et (tabu kartı) | Birbirine benzeyen nesne ızgarası | *C'est un objet qui…* |
-| Koşul, *subjonctif* (B1+) | İkilem kartları; her seçim yeni kart açar | Yol ayrımı sahneleri | *Si j'avais le temps…* |
+| Meslekler | Sessiz canlandırma; *Qui suis-je ?* | Aleti ve ortamıyla çalışan kişi | *Je suis infirmier / infirmière.* |
+| Bağıl zamirler (*qui, que, où*; A2+) | Tanımla-tahmin et (tabu kartı) | Birbirine benzeyen nesne ızgarası | *C'est un objet qui…* |
+| Koşul cümlesi (B1+) | İkilem kartları; her seçim yeni kart açar | Yol ayrımı sahneleri | *Si j'avais le temps…* |
 
 Konu tabloda yoksa aynı yöntemle yeni satır kurulur: öğrencinin eylemi → mekanik → o eylemi gösteren görsel.
 

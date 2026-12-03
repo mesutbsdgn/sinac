@@ -729,7 +729,7 @@ def hazirlik_denetle(metin: str, dosya_adi: str = "BELGE.md", kip: str = "otomat
         tuval = gorunur_metin
         if on:
             tuval = "\n" * on.group(0).count("\n") + gorunur_metin[on.end():]
-        _hikaye_oyunu_denetle(meta, tuval, ofset, ekle)
+        _hikaye_oyunu_denetle(meta, tuval, 0, ekle)  # tuval satır sayısını korur
 
     # 8. Arketip 3B — İllüstrasyonlu tematik sözlü etkinlik/harita afişi (Activité orale XL / etkinlik-afisi)
     if etkin_kip == "etkinlik-afisi":

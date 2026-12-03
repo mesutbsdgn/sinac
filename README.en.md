@@ -417,6 +417,7 @@ explanation, then Sınaç measures.
 
 | Version | Date | Change |
 |---|---|---|
+| v2.3.1 | 3 Dec 2026 | Decide without asking, remember corrections (`--duzeltme-ekle`). Verified findings from a Qwen4 Max review: line numbers in story-game findings, false alarm on adjacent repeats, crash when the report cannot be written, invalid `turkce:` value; documentation and French content fixes |
 | v2.3.0 | 3 Dec 2026 | French story-game poster (`assets/fransizca-hikaye-oyunu-sablon.md` + 13 illustrations), game and illustration guide for 29 topics, provider-independent image generation (`scripts/gorsel_uret.py`), source policy and local library search (`scripts/fransizca_kaynak.py`). Auditor core unchanged |
 | v2.2.0 | 1 Dec 2026 | French preparation and poster/worksheet mode (`references/fransizca-hazirlik.md`, `references/fransizca-afis.md`, `assets/fransizca-*.md`, `scripts/fransizca_hazirlik.py`); fix `None + 1` crash and line-identity collision in PDF list/text scanning |
 | v2.1.1 | 23 Nov 2026 | Fixes from the test report: unit/kg doses, dose arithmetic in prose and tables, lab-conversion pairing, patient-identity variants, false ENGELs on historical figures and teaching examples, speed. See "v2.1.1 test and fix" |

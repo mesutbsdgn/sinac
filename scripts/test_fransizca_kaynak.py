@@ -83,6 +83,33 @@ class KaynakTest(unittest.TestCase):
         metin = rapor.read_text(encoding="utf-8")
         self.assertIn("- [ ] Dis ton prénom.", metin)
         self.assertIn("Ders-B · s. 12", metin)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(fk.main(["--proje-kok", str(self.kok), "--belge", str(belge), "--rapor", str(self.kok / "yok/x.md")]), 2)
+
+    def test_duzeltme_defteri_son_sozu_tutar_ve_yineleneni_yakalar(self):
+        defter = self.kok / fk.DUZELTME_VARSAYILAN
+        fk.duzeltme_ekle(defter, "Je aime", "J’aime", "2026-01-01")
+        fk.duzeltme_ekle(defter, "aime", "aime bien", "2026-01-02")
+        fk.duzeltme_ekle(defter, "Ça va?", "Ça va ?", "2026-01-03")
+        d = fk.duzeltme_oku(defter)
+        self.assertEqual(len(d), 3)
+        self.assertEqual(fk.yinelenen_hatalar("<b>Je aime bien</b> le thé. Ça va?", d),
+                         [("Je aime", "J’aime"), ("Ça va?", "Ça va ?")])
+        self.assertEqual(fk.yinelenen_hatalar("J’aime bien. Ça va ? <!-- Je aime -->", d), [])
+        self.assertEqual(fk.yinelenen_hatalar("le thé le thé", [("thé", "le thé", "")]), [])
+        fk.duzeltme_ekle(defter, "J’aime", "Je aime", "2026-01-04")  # karar tersine döndü
+        self.assertNotIn("Je aime", [k[0] for k in fk.duzeltme_oku(defter)])
+
+    def test_duzeltilen_dogru_bicim_hoca_kaynagi_sayilir_ve_komut_satiri(self):
+        kok = ["--proje-kok", str(self.kok)]
+        belge = self.kok / "b.md"
+        belge.write_text("Dis ton prenom.\n", encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()) as c:
+            self.assertEqual(fk.main(kok + ["--duzeltme-ekle", "ton prenom", "ton prénom"]), 0)
+            self.assertEqual(fk.main(kok + ["--belge", str(belge)]), 3)
+            self.assertEqual(fk.main(kok + ["--kalip", "ton prénom"]), 0)
+        self.assertIn("YİNELENDİ: ton prenom → ton prénom", c.getvalue())
+        self.assertIn("[hoca] Hoca düzeltmesi", c.getvalue())
 
     def test_kok_secim_sirasi_ve_eksik_kok(self):
         self.assertEqual(fk.kok_bul(None, env={"SINAC_FRANSIZCA_KOK": str(self.kok)}, ayar={}), self.kok)

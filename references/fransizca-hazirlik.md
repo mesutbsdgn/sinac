@@ -20,11 +20,23 @@ Amaç, hatayı belge bittikten sonra yakalamak değil; üretimi baştan **kaynak
 
 ### 2.0 Kaynak politikası (kullanıcı kitap ya da dergi adı vermese de geçerli)
 
+**Çalışma biçimi: sormadan karar ver, sonra düzeltme al.** Kullanıcıdan kalıp dosyası, kitap seçimi, oyun türü ya da
+ara onay isteme. Konuya ve seviyeye göre kaynağı, kalıpları, oyunu ve görseli sen seç; belgeyi bitir, denetimleri
+çalıştır, kısa özetle teslim et. Kullanıcı "şu kelime hatalı" dediğinde:
+
+1. Belgeyi düzelt.
+2. `fransizca_kaynak.py --duzeltme-ekle "yanlış" "doğru"` ile kaydet (kullanıcıya dosya doldurtma). Yanlışı, tek
+   başına başka yerde doğru olabilecek sözcük yerine kısa bağlamıyla yaz (`Je aime`, yalnız `aime` değil).
+3. Belgeyi yeniden üret ve denetle. Defter sonraki bütün belgelerde okunur; yinelenen hata bulunursa teslimden önce giderilir.
+
+Yalnız şu durumlarda sor: ücret doğuracak bir sağlayıcı gerekiyorsa, gerçek kişi/öğrenci verisi işlenecekse, yayımlama
+ya da gönderme istenecekse.
+
 Kalıp, kural ve örnek şu sırayla alınır; üst basamakta varsa alta inilmez:
 
 | Sıra | Kaynak | Belgede |
 |---|---|---|
-| 1 | **Hocanın / kullanıcının kendi kalıpları** (`<fransizca-koku>/_SISTEM/hoca-kaliplari.md` ya da `--hoca DOSYA`; her satıra bir kalıp) | Aynen kullanılır. Hata görülürse sessizce düzeltilmez, sorulur |
+| 1 | **Verilmiş düzeltmeler** (kendiliğinden tutulan `_SISTEM/hoca-duzeltmeleri.tsv`) ve varsa hocanın mesajda ya da `_SISTEM/hoca-kaliplari.md` dosyasında verdiği kalıplar (**zorunlu değil**) | Önceliklidir. Açık bir hata görülürse doğrusu kullanılır ve teslim özetinde söylenir |
 | 2 | **Yerel gramer ve fiil kitapları** (`KITAPLIK/03_GRAMER`, `04_FIIL-CEKIM`) | Kural kaynağı |
 | 3 | **Yerel ders kitapları**, sonra alıştırma ve konuşma kitapları (`01`, `02`, `05`) | Kalıp ve örnek kaynağı |
 | 4 | **Birincil Fransızca siteler** (§3.2) | Yalnız şüpheli kuralı doğrulamak için; tarih ve URL kaydedilir |
@@ -45,8 +57,9 @@ kullanılabilir. Betik kitapları kullanıcının diskinde yerinde okur; kitap m
 
 **Teslimde zorunlu kaynak özeti:** kaç cümle kitaplıkta geçiyor, hangileri geçmiyor, hangi site açıldı (açılmadıysa
 "web kullanılmadı"). Kaynak dökümü ayrı dosyadır; kitap adı ve sayfa öğrenci belgesine yazılmaz. Dökümde "geçiyor"
-yalnız o dizilişin bir kitapta bulunduğunu gösterir (tek sözcük ve başlıklarda değeri azdır); bulunamayan cümle yanlış
-sayılmaz, hocaya sorulur.
+yalnız o dizilişin bir kitapta bulunduğunu gösterir (tek sözcük ve başlıklarda değeri azdır). Bulunamayan cümle
+kendiliğinden ele alınır: aynı anlamda kitapta geçen kalıp varsa o kullanılır; yoksa dil bilgisi yönünden gözden
+geçirilip bırakılır (şüpheliyse §3.2 sitelerinden doğrulanır) ve özette sayısı söylenir. Hoca onayı beklenmez.
 
 Sıfırdan metin üretmeden önce çalışma ağacındaki (`<fransizca-koku>/`) mevcut ürünleri tara:
 
@@ -161,7 +174,7 @@ Taslak yazıldığında sırasıyla şu iki komutu çalıştır:
 
 ```bash
 # 1) Fransızca ev stili ön-kontrolü + Sınaç 8 boyut özeti
-python3 <sinac-koku>/scripts/fransizca_hazirlik.py BELGE.md [--kip otomatik|gunluk|pano|afis-rehber] [--pdf BELGE.pdf]
+python3 <sinac-koku>/scripts/fransizca_hazirlik.py BELGE.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi|hikaye-oyunu] [--pdf BELGE.pdf]
 
 # 2) Tam Sınaç denetimi (JSON karar ve tüm bulgular)
 python3 <sinac-koku>/scripts/ogretim_denetim.py BELGE.md [--pdf BELGE.pdf] --alan dil --dil fr --json

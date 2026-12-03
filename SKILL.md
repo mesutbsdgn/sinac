@@ -1,7 +1,7 @@
 ---
 name: sinac
 description: "Sınaç — ders notu, konu anlatımı, rehber, çalışma kâğıdı, ezber/kelime listesi ve öğrenci PDF'ini (Türkçe ya da İngilizce) kanıta dayalı 8 boyutlu ölçekle denetler (doğruluk, hedef uyumu, seviye, ezber ve kavrama, okunaklılık, sıra ve akış, kendini sınama, verimlilik) ve üç durumlu karar verir (yayına engel var / denetim eksik / uygun), bulguları satır numarasıyla gösterir. Belgenin dilini, bilim dalını (32 alan: tıp ve 7 sağlık dalı, psikoloji, matematik, fen, mühendislik, bilgisayar, hukuk, iktisat, tarih, ilahiyat, edebiyat, yabancı dil…) ve biçimini kendisi tanır. Sağlıkta doz yazımı (5,0 mg), doz hesabı, ISMP kısaltmaları, hasta kimliği ve TC no alandan bağımsız denetlenir. Fransızca belge, pano ve sınıf fişi üretirken hazırlık/afiş rehberi ve şablon sunar. Audits study notes and teaching PDFs: use when asked to check, audit or score lecture notes; 'ders notumu denetle', 'bu PDF öğretir mi', 'Fransızca pano/fiş hazırla', 'Sınaç'."
-version: "2.3.0"
+version: "2.3.1"
 metadata:
   author: mesutbsdgn
   tags: [education, teaching-materials, medical-education, quality-check, turkish, french]
@@ -69,7 +69,10 @@ Denetçi çekirdeği (`ogretim_denetim.py`) değişmez; kullanıcı **yeni bir F
 çalışması, butik e-kitap bölümü ya da sınıf etkinlik/oyun fişi rehberi** hazırlanmasını istediğinde bu hazırlık hattı
 devreye girer:
 
-**Kaynak politikası (kitap adı verilmese de):** önce hocanın kendi kalıp dosyası, sonra yereldeki gramer kitapları,
+**Sormadan karar ver:** kaynak, kalıp, oyun ve görsel seçimini kendin yap; kalıp dosyası ya da ara onay isteme.
+Kullanıcı sonradan "şu hatalı" derse düzelt ve `fransizca_kaynak.py --duzeltme-ekle "yanlış" "doğru"` ile kaydet.
+
+**Kaynak politikası (kitap adı verilmese de):** önce verilmiş düzeltmeler ve varsa hocanın kalıpları, sonra yereldeki gramer kitapları,
 sonra ders ve alıştırma kitapları; web yalnız şüpheli kuralı birincil sitelerden doğrulamak için; kitapta bulunmayan,
 ajanın kurduğu cümle `✍️` ile işaretlenir. Yazmadan önce
 `scripts/fransizca_kaynak.py --konu "<konu>"` ile kitaptaki yeri oku, teslimden önce `--belge BELGE.md --rapor
@@ -139,7 +142,7 @@ kullanılmadığını söyle. Ayrıntı: `references/fransizca-hazirlik.md` §2.
 `assets/fransizca-etkinlik-afisi-sablon.md` + `assets/afis-gorsel/` (pano, sınıf fişi rehberi, illüstrasyonlu *Jeu de
 plateau XL* ve *Activité orale XL* afiş şablonları) ·
 `scripts/ogretim_denetim.py` · `scripts/fransizca_hazirlik.py` (salt okunur kaynak tarama + Fransızca ön-kontrol) ·
-`scripts/fransizca_kaynak.py` (salt okunur kitaplık araması ve kaynak dökümü; testi `scripts/test_fransizca_kaynak.py`) ·
+`scripts/fransizca_kaynak.py` (kitaplık araması, kaynak dökümü, düzeltme defteri; kitaplara yazmaz; testi `scripts/test_fransizca_kaynak.py`) ·
 `scripts/fransizca_afis_uret.py` (Playwright Chromium / WeasyPrint A4 afiş derleyicisi) ·
 testler: `scripts/test_ogretim_denetim.py`, `scripts/test_ozellikler.py` (gerçek PDF dahil),
 `scripts/test_karsi_ornekler.py` + `scripts/tests/karsi_ornekler.json` (GPT-6.1 Sol, Qwen4 Max, Fable 5.2, Gemini 4
