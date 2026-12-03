@@ -18,6 +18,36 @@ Amaç, hatayı belge bittikten sonra yakalamak değil; üretimi baştan **kaynak
 
 ## 2. Adım 1 — Kaynak tarama ve envanter haritası
 
+### 2.0 Kaynak politikası (kullanıcı kitap ya da dergi adı vermese de geçerli)
+
+Kalıp, kural ve örnek şu sırayla alınır; üst basamakta varsa alta inilmez:
+
+| Sıra | Kaynak | Belgede |
+|---|---|---|
+| 1 | **Hocanın / kullanıcının kendi kalıpları** (`<fransizca-koku>/_SISTEM/hoca-kaliplari.md` ya da `--hoca DOSYA`; her satıra bir kalıp) | Aynen kullanılır. Hata görülürse sessizce düzeltilmez, sorulur |
+| 2 | **Yerel gramer ve fiil kitapları** (`KITAPLIK/03_GRAMER`, `04_FIIL-CEKIM`) | Kural kaynağı |
+| 3 | **Yerel ders kitapları**, sonra alıştırma ve konuşma kitapları (`01`, `02`, `05`) | Kalıp ve örnek kaynağı |
+| 4 | **Birincil Fransızca siteler** (§3.2) | Yalnız şüpheli kuralı doğrulamak için; tarih ve URL kaydedilir |
+| 5 | **Modelin kendi cümlesi** | `✍️` ile işaretlenir, kullanıcıya ayrıca listelenir; doğrulanamayan bilgi `⬜` |
+
+İngilizce anlatımlı kaynaklar (Collins, Easy French, Conjugation Course) ve kişisel ek notlar yalnız örnek sayılır; ek
+notlardan yayımlanacak ürüne metin taşınmaz. Butik derlem (`08`), dizin dosyaları ve yapay zekâ özetleri taranmaz.
+Kullanıcı belirli bir kitap adı verirse o kitap öne geçer; kitap kitaplıkta yoksa bu söylenir.
+
+```bash
+python3 <sinac-koku>/scripts/fransizca_kaynak.py --konu "<konu>" --proje-kok <fransizca-koku>     # hangi kitap, kaçıncı sayfa
+python3 <sinac-koku>/scripts/fransizca_kaynak.py --kalip "Comment on dit … en français" --proje-kok <fransizca-koku>
+python3 <sinac-koku>/scripts/fransizca_kaynak.py --belge BELGE.md --rapor BELGE.kaynak.md --proje-kok <fransizca-koku>
+```
+
+`--proje-kok` yerine `SINAC_FRANSIZCA_KOK` ya da beceri kökünde depoya girmeyen `yerel-kaynak.json` (`{"kok": "…"}`)
+kullanılabilir. Betik kitapları kullanıcının diskinde yerinde okur; kitap metni depoya kopyalanmaz.
+
+**Teslimde zorunlu kaynak özeti:** kaç cümle kitaplıkta geçiyor, hangileri geçmiyor, hangi site açıldı (açılmadıysa
+"web kullanılmadı"). Kaynak dökümü ayrı dosyadır; kitap adı ve sayfa öğrenci belgesine yazılmaz. Dökümde "geçiyor"
+yalnız o dizilişin bir kitapta bulunduğunu gösterir (tek sözcük ve başlıklarda değeri azdır); bulunamayan cümle yanlış
+sayılmaz, hocaya sorulur.
+
 Sıfırdan metin üretmeden önce çalışma ağacındaki (`<fransizca-koku>/`) mevcut ürünleri tara:
 
 ```bash

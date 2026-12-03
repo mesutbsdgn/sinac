@@ -449,6 +449,49 @@ yon: dikey
                 self.assertTrue(tam.is_file(), f"Eksik afiş görseli ({sablon_adi}): {goreli}")
                 self.assertGreater(tam.stat().st_size, 500, f"Boş/bozuk afiş görseli: {goreli}")
 
+    def test_hikaye_oyunu_sablonu_temiz_ve_sabotaj_yakalanir(self):
+        kok = Path(__file__).resolve().parent.parent
+        metin = (kok / "assets" / "fransizca-hikaye-oyunu-sablon.md").read_text(encoding="utf-8")
+
+        def kurallar(m):
+            s = fh.hazirlik_denetle(m, "FELIX.md")
+            self.assertEqual(s["kip"], "hikaye-oyunu")
+            return {b["kural"] for b in s["bulgular"]}
+
+        self.assertEqual({k for k in kurallar(metin) if k.startswith("fr_hikaye")}, set())
+        ilk = "<span>Dis ton prénom.</span>"
+        self.assertIn(ilk, metin)
+        sabotajlar = {
+            "fr_hikaye_orta_turkce": metin.replace(ilk, "<span>Adını söyle, kısaca.</span>"),
+            "fr_hikaye_okunus": metin.replace(ilk, "<span>Dis ton prénom. /di ton prenon/</span>"),
+            "fr_hikaye_turkce_katman": metin.replace("<b>Je m’appelle…</b>", "<b>Je m’appelle…</b> Adım şudur"),
+            "fr_hikaye_durak_sira": metin.replace('<span class="no">3</span>', '<span class="no">4</span>'),
+            "fr_hikaye_gorsel": metin.replace('alt="Félix : Présente-toi !"', 'alt=""'),
+            "fr_hikaye_durak_sayisi": metin.replace(
+                '<div class="skor">', '<div class="durak"><span class="no">13</span></div><div class="skor">'
+            ),
+        }
+        for kural, bozuk in sabotajlar.items():
+            with self.subTest(kural=kural):
+                self.assertNotEqual(bozuk, metin)
+                self.assertIn(kural, kurallar(bozuk))
+
+    def test_hikaye_oyunu_gorselleri_ve_turkce_silme_komutu(self):
+        kok = Path(__file__).resolve().parent.parent
+        yol = kok / "assets" / "fransizca-hikaye-oyunu-sablon.md"
+        yollar = set(re.findall(r'(?:src=|url\()"?(hikaye-gorsel/[^"\')\s]+)', yol.read_text(encoding="utf-8")))
+        self.assertEqual(len(yollar), 13)
+        for goreli in yollar:
+            self.assertTrue((kok / "assets" / goreli).is_file(), goreli)
+        try:
+            import markdown  # noqa: F401
+        except ImportError:
+            self.skipTest("markdown paketi yok")
+        import fransizca_afis_uret as fa
+
+        self.assertNotIn(fa.TURKCE_GIZLE, fa.md_den_html(yol)[1])
+        self.assertIn(fa.TURKCE_GIZLE, fa.md_den_html(yol, "yok")[1])
+
     def test_etkinlik_afisi_sablon_pdf_ile_8_boyut_tam_puan(self):
         kok = Path(__file__).resolve().parent.parent
         sablon_metin = (kok / "assets" / "fransizca-etkinlik-afisi-sablon.md").read_text(encoding="utf-8")

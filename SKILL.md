@@ -1,7 +1,7 @@
 ---
 name: sinac
 description: "Sınaç — ders notu, konu anlatımı, rehber, çalışma kâğıdı, ezber/kelime listesi ve öğrenci PDF'ini (Türkçe ya da İngilizce) kanıta dayalı 8 boyutlu ölçekle denetler (doğruluk, hedef uyumu, seviye, ezber ve kavrama, okunaklılık, sıra ve akış, kendini sınama, verimlilik) ve üç durumlu karar verir (yayına engel var / denetim eksik / uygun), bulguları satır numarasıyla gösterir. Belgenin dilini, bilim dalını (32 alan: tıp ve 7 sağlık dalı, psikoloji, matematik, fen, mühendislik, bilgisayar, hukuk, iktisat, tarih, ilahiyat, edebiyat, yabancı dil…) ve biçimini kendisi tanır. Sağlıkta doz yazımı (5,0 mg), doz hesabı, ISMP kısaltmaları, hasta kimliği ve TC no alandan bağımsız denetlenir. Fransızca belge, pano ve sınıf fişi üretirken hazırlık/afiş rehberi ve şablon sunar. Audits study notes and teaching PDFs: use when asked to check, audit or score lecture notes; 'ders notumu denetle', 'bu PDF öğretir mi', 'Fransızca pano/fiş hazırla', 'Sınaç'."
-version: "2.2.0"
+version: "2.3.0"
 metadata:
   author: mesutbsdgn
   tags: [education, teaching-materials, medical-education, quality-check, turkish, french]
@@ -69,6 +69,13 @@ Denetçi çekirdeği (`ogretim_denetim.py`) değişmez; kullanıcı **yeni bir F
 çalışması, butik e-kitap bölümü ya da sınıf etkinlik/oyun fişi rehberi** hazırlanmasını istediğinde bu hazırlık hattı
 devreye girer:
 
+**Kaynak politikası (kitap adı verilmese de):** önce hocanın kendi kalıp dosyası, sonra yereldeki gramer kitapları,
+sonra ders ve alıştırma kitapları; web yalnız şüpheli kuralı birincil sitelerden doğrulamak için; kitapta bulunmayan,
+ajanın kurduğu cümle `✍️` ile işaretlenir. Yazmadan önce
+`scripts/fransizca_kaynak.py --konu "<konu>"` ile kitaptaki yeri oku, teslimden önce `--belge BELGE.md --rapor
+BELGE.kaynak.md` çalıştır ve kullanıcıya kaç cümlenin kaynaklı, hangilerinin kaynaksız olduğunu, web kullanılıp
+kullanılmadığını söyle. Ayrıntı: `references/fransizca-hazirlik.md` §2.0.
+
 1. **Rehberleri oku:** genel hazırlık için `references/fransizca-hazirlik.md`, afiş/pano ve resimli sınıf fişi (*Jeu de
    plateau*) işleri için ayrıca `references/fransizca-afis.md` dosyasını oku.
 2. **Mevcut ürünleri tara (mükerrerlik kapısı):** yeni belge açmadan önce proje ağacında eş konu/ürün var mı bak;
@@ -80,16 +87,22 @@ devreye girer:
 3. **Şüpheli dil kuralını doğrula (son çare, ajan katmanında):** kitaplar çelişiyorsa ya da mutlak kural yazılacaksa
    yalnız birincil Fransızca kaynaklardan (Académie française, BDL/OQLF, Larousse, Le Robert, FEI DELF ızgaraları)
    doğrula; betikler ağsız kalır, kişisel/öğrenci verisi dış aramaya çıkmaz.
-4. **Şablonla kur:** yatay/dikey konu-ünite panosu için `assets/fransizca-pano-sablon.md`, resimli sınıf fişinden
+4. **Afiş dili:** afişler Fransızcadır; okunuş ve Türkçe yalnız istenirse. Orta oyun alanında Türkçe olmaz; yan kutulardaki
+   Türkçe `class="tr"` ile yazılır ve `--turkce yok` ile silinir. Sıfırdan oyun afişinde ilk tercih hikâye oyunu şablonu
+   `assets/fransizca-hikaye-oyunu-sablon.md` + `assets/hikaye-gorsel/` (`references/fransizca-afis.md` §0 ve §4.3).
+   Görsel ya da oyun gerekiyorsa `references/gorsel-ve-oyunlastirma.md`: konuya göre oyun ve görsel seçimi; görseller
+   `scripts/gorsel_uret.py` ile (Codex, Gemini, Alibaba ya da elle). Üretim kota harcar: sağlayıcıyı ve görsel sayısını
+   kullanıcıya söyle, önce tek sahne üret.
+5. **Şablonla kur:** yatay/dikey konu-ünite panosu için `assets/fransizca-pano-sablon.md`, resimli sınıf fişinden
    cevaplı çalışma rehberi için `assets/fransizca-fis-rehber-sablon.md` (yılan kare kaymalarını `N (tahtada M)` ile
    eşle, bozuk Fransızcayı onar), sıfırdan illüstrasyonlu *Jeu de plateau XL* oyun afişi için
    `assets/fransizca-oyun-afisi-sablon.md`, sunucu/harita/sahne tabanlı *Activité orale XL* afişi için
    `assets/fransizca-etkinlik-afisi-sablon.md` + `assets/afis-gorsel/` + `scripts/fransizca_afis_uret.py` (Playwright
    Chromium ile 3B parlak kapsül + metinsiz illüstrasyon katmanı; düz beyaz tablo üretme) kullan.
-5. **Ön-kontrol + Sınaç ölçümü:** taslağı teslim etmeden önce hem ev stili ön-kontrolünü hem 8 boyutlu Sınaç kapısını
+6. **Ön-kontrol + Sınaç ölçümü:** taslağı teslim etmeden önce hem ev stili ön-kontrolünü hem 8 boyutlu Sınaç kapısını
    çalıştır; PDF üretildiyse sayfa görüntülerini gözle denetle:
    ```bash
-   python3 <beceri kökü>/scripts/fransizca_hazirlik.py BELGE.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi] [--pdf BELGE.pdf]
+   python3 <beceri kökü>/scripts/fransizca_hazirlik.py BELGE.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi|hikaye-oyunu] [--pdf BELGE.pdf]
    python3 <beceri kökü>/scripts/ogretim_denetim.py BELGE.md [--pdf BELGE.pdf] --alan dil --dil fr --json
    ```
 
@@ -114,17 +127,19 @@ devreye girer:
 
 ## Önkoşul
 
-`python3` 3.9+; yalnız standart kütüphane, ağ yok. PDF ölçümü için isteğe bağlı poppler (`pdftotext`, `pdfimages`,
+`python3` 3.9+; yalnız standart kütüphane, ağ yok (tek istisna: isteğe bağlı görsel üretimi `scripts/gorsel_uret.py`). PDF ölçümü için isteğe bağlı poppler (`pdftotext`, `pdfimages`,
 `pdftoppm`).
 
 ## Dosyalar
 
 `references/ogretim.md` (ölçek, karar modeli, alan tabloları) · `references/ogretim-alanlari.json` (32 profil) ·
 `references/fransizca-hazirlik.md` ve `references/fransizca-afis.md` (Fransızca hazırlık ve afiş/fiş metodu) ·
+`references/gorsel-ve-oyunlastirma.md` + `scripts/gorsel_uret.py` (oyunlaştırma ve görsel üretimi; test: `scripts/test_gorsel_uret.py`) ·
 `assets/fransizca-pano-sablon.md`, `assets/fransizca-fis-rehber-sablon.md`, `assets/fransizca-oyun-afisi-sablon.md` ve
 `assets/fransizca-etkinlik-afisi-sablon.md` + `assets/afis-gorsel/` (pano, sınıf fişi rehberi, illüstrasyonlu *Jeu de
 plateau XL* ve *Activité orale XL* afiş şablonları) ·
 `scripts/ogretim_denetim.py` · `scripts/fransizca_hazirlik.py` (salt okunur kaynak tarama + Fransızca ön-kontrol) ·
+`scripts/fransizca_kaynak.py` (salt okunur kitaplık araması ve kaynak dökümü; testi `scripts/test_fransizca_kaynak.py`) ·
 `scripts/fransizca_afis_uret.py` (Playwright Chromium / WeasyPrint A4 afiş derleyicisi) ·
 testler: `scripts/test_ogretim_denetim.py`, `scripts/test_ozellikler.py` (gerçek PDF dahil),
 `scripts/test_karsi_ornekler.py` + `scripts/tests/karsi_ornekler.json` (GPT-6.1 Sol, Qwen4 Max, Fable 5.2, Gemini 4

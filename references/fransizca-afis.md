@@ -6,6 +6,21 @@ Amaç: Yeni bir afiş, pano ya da sınıf fişi çalışma kâğıdı istendiği
 
 ---
 
+## 0. Bütün afişlerde öncelikli kurallar (kullanıcı kararı; aşağıdaki eski kurallarla çelişirse bunlar geçerli)
+
+1. **Afiş Fransızcadır.** Okunuş ve Türkçe, kullanıcı açıkça istemedikçe yazılmaz.
+2. **Orta oyun alanı yalnız Fransızcadır.** Türkçe yalnız sol ve sağ ipucu kutularında durabilir.
+3. **Türkçe tek komutla silinir:** her Türkçe parça `class="tr"` içine yazılır; `--turkce yok` (ya da ön bilgide `turkce: yok`) hepsini kaldırır.
+4. **Resim öndedir:** her durakta büyük (kartın yarısından fazlası), duygusu ve hareketi olan, metinsiz bir sahne; emoji ve küçük simge yalnız tür işareti olur.
+5. **Tek kahraman, tek hikâye:** bütün sahnelerde aynı karakter ve aynı çizim dili; görsel istemlerine ortak karakter tarifi yazılır.
+6. **En çok 12 durak**, her durakta tek ve açık Fransızca görev; görev metni ≥ 10,5 pt.
+7. **Her görev türü ayrı renk ve ayrı simge**; her türün örnek cevabı yan kutularda bulunur.
+8. **Oyun yalnız zar ve piyonla oynanır:** yön okları, yıldız puan şeridi, en az iki sürpriz kare (tekrar at, ilerle, tur bekle).
+9. **Öğretim:** ünitenin her konusu en az bir durakta geçer; kapalı kitap sınaması ve ters yazılmış cevabı bulunur.
+10. **Teslimden önce:** sayfa görüntüsü gözle denetlenir (Türkçeli ve Türkçesiz iki sürüm); Fransızca bağımsız okutulur.
+
+Bu kurallar yüzünden Sınaç denetçisinin `dil_okunussuz` uyarısı afişlerde beklenen bir sonuçtur; puan yükseltmek için okunuş eklenmez.
+
 ## 1. Üç afiş/pano arketipi — önce hangisi olduğunu seç
 
 | İstek / Girdi | Arketip | Sayfa düzeni ve `tur:` | Hazır şablon |
@@ -126,6 +141,20 @@ Beş bölgeli yatay *Jeu de plateau XL* anatomisi (`assets/fransizca-oyun-afisi-
 
 ---
 
+### 4.3 Hikâye Oyunu Afişi (`kip: hikaye-oyunu`) — sıfırdan oyun afişinde ilk tercih
+
+Şablon `assets/fransizca-hikaye-oyunu-sablon.md` + `assets/hikaye-gorsel/` (kahraman: Félix tilki, 12 sahne + köy haritası zemini).
+Düzen: üstte kurdele başlık; solda ve sağda renkli ipucu kutuları; ortada 3 × 4 yılan yol (büyük sahne, numara, tür simgesi, kısa görev);
+altta dört oyuncunun yıldız şeridi. Yeni ünite için yeni sahneler aynı kahraman tarifiyle ve "no text, no letters, no numbers" koşuluyla üretilir. Oyun ve görsel seçimi ile görsel üretimi: `gorsel-ve-oyunlastirma.md`.
+
+```bash
+python3 <sinac-koku>/scripts/fransizca_afis_uret.py AFIS.md --cikti AFIS.pdf --png AFIS.png
+python3 <sinac-koku>/scripts/fransizca_afis_uret.py AFIS.md --cikti AFIS-FR.pdf --turkce yok
+python3 <sinac-koku>/scripts/fransizca_hazirlik.py AFIS.md --pdf AFIS.pdf
+```
+
+Ön-kontrol: `fr_hikaye_orta_turkce`, `fr_hikaye_turkce_katman`, `fr_hikaye_okunus`, `fr_hikaye_durak_sayisi`, `fr_hikaye_durak_sira`, `fr_hikaye_gorsel`.
+
 ## 5. Afiş ve Fiş Kontrol Listesi (üretim sonunda çalıştır)
 
 ```bash
@@ -141,5 +170,5 @@ python3 <sinac-koku>/scripts/ogretim_denetim.py AFIS.md --pdf AFIS.pdf --alan di
 - [ ] **Kare numarası ve kaynak dil onarımı (fiş rehberinde):** Kareler `1..N` eksiksiz ilerliyor; kaynak tahtada baskı kayması varsa `N (tahtada M)` ile eşlendi; kaynak fişteki bozuk Fransızca ifadeler düzeltildi.
 - [ ] **Tablo ve sütun güvenliği:** `overflow-wrap: anywhere` yok; `table.kw` genişlikleri `<colgroup>` üzerinde ve `text-indent: 0`; kısa tablolar `break-inside: avoid`, uzun tablolar `<thead>` içinde; diyalogda boş rol hücresi yok.
 - [ ] **Renk ve terimsiz anlatım:** KİM (`.k`) · FİİL (`.f`) · GERİSİ (`.g`) tutarlı; dil bilgisi terimi sayısı ≤ 12; öğrenci metninde iç etiket (`Cahier s.`, `Pano 07`, `Leçon 12`) sızıntısı yok.
-- [ ] **Üretim + kendini sınama tam:** Her Fransızca ifadenin yanında `/okunuş/` + Türkçe var; sonda rol diyaloğu (`vous`/`tu`) ve boşluklu kapalı kitap sınama (`.bos` + `.cvp`) yer alıyor.
+- [ ] **Üretim + kendini sınama tam:** Afişte okunuş ve Türkçe yalnız kullanıcı istediyse (bkz. §0), çalışma rehberinde her Fransızca ifadenin yanında `/okunuş/` + Türkçe var; sonda rol diyaloğu (`vous`/`tu`) ve boşluklu kapalı kitap sınama (`.bos` + `.cvp`) yer alıyor.
 - [ ] **Evrim kuralı:** Kullanıcı yeni bir örnek fiş/pano stili onayladığında yalnız ilgili şablon (`assets/fransizca-*.md`) ve bu listedeki fark güncellenir; denetçi çekirdeğine dokunulmaz.

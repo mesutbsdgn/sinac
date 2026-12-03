@@ -1,0 +1,65 @@
+{
+  "karakter": "Felix, a cute red fox with big shiny eyes, wearing a navy blue beret, a navy-and-white striped sailor shirt and a red scarf",
+  "stil": "premium children's picture book illustration, rich warm gouache painting, expressive and lively, full of emotion, dynamic pose, detailed colorful background, soft golden light, large characters filling the frame, centered composition",
+  "yasak": "absolutely no text, no letters, no numbers, no writing on signs or books, no watermark",
+  "oran": "4:3",
+  "genislik": 900,
+  "sahneler": [
+    {
+      "ad": "s01",
+      "sahne": "Felix waves hello joyfully at the gate of a charming French school on a sunny morning, a girl rabbit friend waves back."
+    },
+    {
+      "ad": "s02",
+      "sahne": "Felix proudly introduces himself, paw on his chest, big smile, in a sunny classroom with a hedgehog friend listening."
+    },
+    {
+      "ad": "s03",
+      "sahne": "Felix curiously leans forward with open paws asking a question to a kind old owl teacher with round glasses; a young frog friend stands beside them."
+    },
+    {
+      "ad": "s04",
+      "sahne": "Felix is delighted, hugging his favorite things: a big chocolate bar and a guitar, floating red hearts, musical sparkles."
+    },
+    {
+      "ad": "s05",
+      "sahne": "Felix makes a funny disgusted face and pushes away a steaming cup of green tea with both paws, at a French cafe table."
+    },
+    {
+      "ad": "s06",
+      "sahne": "Felix stands thinking at a crossroads between a sunny blue sea beach on the left and snowy mountains on the right, scratching his head."
+    },
+    {
+      "ad": "s07",
+      "sahne": "Felix looks completely puzzled with tilted head and big confused eyes, cupping one ear, while the owl teacher talks at the blackboard; swirling colorful shapes above his head."
+    },
+    {
+      "ad": "s08",
+      "sahne": "Felix points happily at a big open picture book showing a drawing of an apple, a glowing light bulb above his head, in a cozy library."
+    },
+    {
+      "ad": "s09",
+      "sahne": "Felix mimes listening with giant headphones and dances, his animal friends laughing and guessing, a charades game in the classroom."
+    },
+    {
+      "ad": "s10",
+      "sahne": "Felix running in a panic, late for class, backpack flying, a big red alarm clock bouncing, motion lines, school corridor."
+    },
+    {
+      "ad": "s11",
+      "sahne": "Felix joyfully jumping between seven big colorful blank calendar cards arranged like a rainbow, each with a different tiny activity picture."
+    },
+    {
+      "ad": "s12",
+      "sahne": "Felix and all his animal friends wave goodbye at sunset in front of the school, confetti, Felix holds a golden trophy, celebration."
+    },
+    {
+      "ad": "zemin",
+      "oran": "16:9",
+      "genislik": 2000,
+      "karaktersiz": true,
+      "stil": "bird's eye view illustrated map background, soft pastel gouache, very light and airy, low contrast",
+      "sahne": "A charming French village with a school, a cafe, a park, a river, trees and flags."
+    }
+  ]
+}

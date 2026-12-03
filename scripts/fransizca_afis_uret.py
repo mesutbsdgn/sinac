@@ -6,7 +6,7 @@ gölgeleri, tam sayfa illüstrasyon arka planlarını ve SVG yılan (serpantin) 
 tarayıcı bulunamazsa WeasyPrint yedek motoruna düşer.
 
 Kullanım:
-  python3 scripts/fransizca_afis_uret.py assets/fransizca-oyun-afisi-sablon.md --cikti AFIS.pdf [--png AFIS.png]
+  python3 scripts/fransizca_afis_uret.py assets/fransizca-oyun-afisi-sablon.md --cikti AFIS.pdf [--png AFIS.png] [--turkce yok]
 """
 from __future__ import annotations
 
@@ -28,7 +28,10 @@ def on_bilgi_ayir(md_metin: str) -> tuple[dict[str, str], str]:
     return meta, md_metin[m.end():]
 
 
-def md_den_html(md_yol: Path) -> tuple[dict[str, str], str]:
+TURKCE_GIZLE = "<style>.tr{display:none !important}</style>"
+
+
+def md_den_html(md_yol: Path, turkce: str | None = None) -> tuple[dict[str, str], str]:
     import markdown
 
     ham = md_yol.read_text(encoding="utf-8")
@@ -40,15 +43,19 @@ def md_den_html(md_yol: Path) -> tuple[dict[str, str], str]:
         output_format="html5",
     )
     baslik = meta.get("baslik", md_yol.stem)
+    secim = (turkce or meta.get("turkce", "var")).strip().lower()
+    gizle = TURKCE_GIZLE if secim == "yok" else ""
     tam_html = (
         "<!DOCTYPE html><html lang='tr'><head><meta charset='utf-8'>"
-        f"<title>{baslik}</title></head><body>{html_govde}</body></html>"
+        f"<title>{baslik}</title></head><body>{html_govde}{gizle}</body></html>"
     )
     return meta, tam_html
 
 
-def uret_pdf_ve_png(md_yol: Path, pdf_yol: Path, png_yol: Path | None = None) -> str:
-    meta, tam_html = md_den_html(md_yol)
+def uret_pdf_ve_png(
+    md_yol: Path, pdf_yol: Path, png_yol: Path | None = None, turkce: str | None = None
+) -> str:
+    meta, tam_html = md_den_html(md_yol, turkce)
     yatay = meta.get("yon", "yatay").strip().lower() in ("yatay", "landscape")
     genislik_mm = "297mm" if yatay else "210mm"
     yukseklik_mm = "210mm" if yatay else "297mm"
@@ -118,8 +125,14 @@ def main() -> int:
     ap.add_argument("md", type=Path, help="Kaynak Markdown afiş dosyası")
     ap.add_argument("--cikti", "-o", type=Path, required=True, help="Hedef PDF yolu")
     ap.add_argument("--png", type=Path, default=None, help="İsteğe bağlı yüksek çözünürlüklü PNG önizleme yolu")
+    ap.add_argument(
+        "--turkce",
+        choices=("var", "yok"),
+        default=None,
+        help="yok: class='tr' içindeki Türkçe ipuçlarını çıktıdan kaldırır (varsayılan: ön bilgideki 'turkce', o da yoksa var)",
+    )
     args = ap.parse_args()
-    motor = uret_pdf_ve_png(args.md, args.cikti, args.png)
+    motor = uret_pdf_ve_png(args.md, args.cikti, args.png, args.turkce)
     print(f"Üretildi ({motor}): {args.cikti}")
     return 0
 

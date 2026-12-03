@@ -13,7 +13,7 @@ Bu betik iki hazırlık görevini yürütür:
 
 Kullanım:
   python3 scripts/fransizca_hazirlik.py --ara "parce que" [--proje-kok DIZIN] [--json]
-  python3 scripts/fransizca_hazirlik.py BELGE.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi|genel] [--pdf BELGE.pdf] [--yil YYYY] [--json]
+  python3 scripts/fransizca_hazirlik.py BELGE.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi|hikaye-oyunu|genel] [--pdf BELGE.pdf] [--yil YYYY] [--json]
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ import json
 import re
 import subprocess
 import sys
+from html.parser import HTMLParser
 import unicodedata
 from pathlib import Path
 
@@ -28,7 +29,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ogretim_denetim as od  # noqa: E402
 
-KIPLER = ("otomatik", "gunluk", "pano", "afis-rehber", "oyun-afisi", "etkinlik-afisi", "genel")
+KIPLER = ("otomatik", "gunluk", "pano", "afis-rehber", "oyun-afisi", "etkinlik-afisi", "hikaye-oyunu", "genel")
 
 GUNLUK_SIMGELER = {"📊", "📌", "🪤", "📘", "🎧", "✍", "✅", "⬜", "🔊", "📈", "🎬"}
 
@@ -228,6 +229,10 @@ def kip_belirle(dosya_adi: str, meta: dict, govde: str, secim: str = "otomatik")
     if re.match(r"^GUN-\d+\.MD$", ad_u) or "## 📊 Bugün" in govde:
         return "gunluk"
     tur = meta.get("tur", "").strip().lower()
+    if meta.get("kip", "").strip().lower() == "hikaye-oyunu" or re.search(
+        r'<div\b[^>]*\bclass=["\'](?:[^"\']*\s)?durak(?:\s[^"\']*)?["\']', govde, re.I
+    ):
+        return "hikaye-oyunu"
     if (
         re.search(r'<div\b[^>]*\bclass=["\'][^"\']*\b(?:sahne-ekran|ornek-bulten-kart)\b', govde, re.I)
         or "ETKINLIK-AFISI" in ad_u
@@ -279,6 +284,78 @@ def _maskele_yorum_ve_kod(metin: str, style_maskele: bool = True) -> list[str]:
     return cikti
 
 
+TURKCEYE_OZGU = re.compile(r"[ğĞşŞıİ]")
+
+
+class _HikayeAyristirici(HTMLParser):
+    """Hikâye oyunu afişinde metnin durakta mı, silinebilir Türkçe katmanında (.tr) mı olduğunu izler."""
+
+    BOS_ETIKET = {"img", "br", "hr", "meta", "input"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.yigin: list[tuple[str, set[str]]] = []
+        self.metinler: list[tuple[int, str, bool, bool]] = []  # satır, metin, durakta, tr katmanında
+        self.durak_nolari: list[tuple[int, str]] = []
+        self.duraklar: list[list] = []  # [satır, alt metinli görsel var mı]
+
+    def handle_starttag(self, etiket, ozellikler):
+        oz = dict(ozellikler)
+        siniflar = set((oz.get("class") or "").split())
+        if "durak" in siniflar:
+            self.duraklar.append([self.getpos()[0], False])
+        if etiket == "img" and (oz.get("alt") or "").strip() and self._icinde("durak"):
+            self.duraklar[-1][1] = True
+        if etiket not in self.BOS_ETIKET:
+            self.yigin.append((etiket, siniflar))
+
+    def handle_endtag(self, etiket):
+        for i in range(len(self.yigin) - 1, -1, -1):
+            if self.yigin[i][0] == etiket:
+                del self.yigin[i:]
+                return
+
+    def _icinde(self, sinif: str) -> bool:
+        return any(sinif in s for _, s in self.yigin)
+
+    def handle_data(self, veri):
+        veri = veri.strip()
+        if not veri:
+            return
+        satir = self.getpos()[0]
+        if self._icinde("durak") and self._icinde("no"):
+            self.durak_nolari.append((satir, veri))
+        self.metinler.append((satir, veri, self._icinde("durak"), self._icinde("tr")))
+
+
+def _hikaye_oyunu_denetle(meta: dict, gorunur: str, ofset: int, ekle) -> None:
+    a = _HikayeAyristirici()
+    a.feed(gorunur)
+    okunus_istendi = meta.get("okunus", "").strip().lower() == "var"
+    for satir, metin, durakta, trde in a.metinler:
+        yer = satir + ofset
+        if durakta and (trde or TURKCEYE_OZGU.search(metin)):
+            ekle("fr_hikaye_orta_turkce", "UYARI", yer, "Oyun durağında Türkçe metin var; orta tahta yalnız Fransızca",
+                 "Türkçeyi yan kutulara, class=\"tr\" içine taşı", metin)
+        elif not durakta and not trde and TURKCEYE_OZGU.search(metin):
+            ekle("fr_hikaye_turkce_katman", "UYARI", yer, "Silinebilir katman dışında Türkçe metin var",
+                 "Metni class=\"tr\" içine al; yoksa --turkce yok onu kaldıramaz", metin)
+        if not okunus_istendi and od.OKUNUS.search(metin):
+            ekle("fr_hikaye_okunus", "UYARI", yer, "Afişte istenmeden okunuş yazılmış",
+                 "Okunuşu kaldır; kullanıcı isterse ön bilgiye okunus: var yaz", metin)
+    nolar = sorted(int(n) for _, n in a.durak_nolari if n.isdigit())
+    if len(a.duraklar) > 12:
+        ekle("fr_hikaye_durak_sayisi", "UYARI", None, f"{len(a.duraklar)} durak var; A4 yatayda en çok 12",
+             "Durakları azalt; resim ve yazı büyük kalsın")
+    if nolar != list(range(1, len(a.duraklar) + 1)):
+        ekle("fr_hikaye_durak_sira", "UYARI", None, "Durak numaraları 1..N eksiksiz değil",
+             "Her durağa tek ve ardışık numara ver")
+    for satir, gorsel_var in a.duraklar:
+        if not gorsel_var:
+            ekle("fr_hikaye_gorsel", "UYARI", satir + ofset, "Durakta alt metinli büyük sahne görseli yok",
+                 "Her durağa metinsiz bir sahne görseli ve alt metni ekle")
+
+
 def hazirlik_denetle(metin: str, dosya_adi: str = "BELGE.md", kip: str = "otomatik") -> dict:
     """Fransızca hazırlık ve ev stili ön-kontrollerini çalıştırır (Sınaç çekirdeğine dokunmaz)."""
     meta, govde, ofset = od.on_bilgi(metin)
@@ -297,7 +374,7 @@ def hazirlik_denetle(metin: str, dosya_adi: str = "BELGE.md", kip: str = "otomat
 
     # 1. Frontmatter tamlığı ve dil etiketi biçimi
     eksik_fm = [a for a in ("baslik", "tur") if not meta.get(a, "").strip()]
-    if etkin_kip in ("pano", "afis-rehber", "oyun-afisi", "etkinlik-afisi") and not meta.get("yon", "").strip():
+    if etkin_kip in ("pano", "afis-rehber", "oyun-afisi", "etkinlik-afisi", "hikaye-oyunu") and not meta.get("yon", "").strip():
         eksik_fm.append("yon")
     if eksik_fm:
         ekle(
@@ -388,7 +465,7 @@ def hazirlik_denetle(metin: str, dosya_adi: str = "BELGE.md", kip: str = "otomat
                 "<i> ve <em> içinde ** yerine <b>…</b> kullan",
                 m_it.group(0),
             )
-        if etkin_kip in ("pano", "afis-rehber", "oyun-afisi", "etkinlik-afisi") and meta.get("tur", "").strip().lower() not in ("indeks", "kilavuz"):
+        if etkin_kip in ("pano", "afis-rehber", "oyun-afisi", "etkinlik-afisi", "hikaye-oyunu") and meta.get("tur", "").strip().lower() not in ("indeks", "kilavuz"):
             m_et = IC_ETIKET.search(s)
             if m_et:
                 ekle(
@@ -645,6 +722,14 @@ def hazirlik_denetle(metin: str, dosya_adi: str = "BELGE.md", kip: str = "otomat
                     )
                     break
                 beklenen_no = t_no + 1
+
+    if etkin_kip == "hikaye-oyunu":
+        # ön bilgi Türkçedir; satır sayısı korunarak taramadan çıkarılır
+        on = re.match(r"\A---\r?\n.*?\r?\n---[ \t]*\r?\n", gorunur_metin, re.S)
+        tuval = gorunur_metin
+        if on:
+            tuval = "\n" * on.group(0).count("\n") + gorunur_metin[on.end():]
+        _hikaye_oyunu_denetle(meta, tuval, ofset, ekle)
 
     # 8. Arketip 3B — İllüstrasyonlu tematik sözlü etkinlik/harita afişi (Activité orale XL / etkinlik-afisi)
     if etkin_kip == "etkinlik-afisi":
