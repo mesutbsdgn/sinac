@@ -48,19 +48,22 @@ Tüm pano ve fiş rehberlerinde sağ kenar not şeridi kapatılır: `body { bord
 
 WCAG 1.4.1 gereği renk **tek başına** bilgi taşıyamaz; yanında daima başlık, etiket (`KİM`, `HASTALIK`, `Sen`) ya da simge bulunur.
 
-**Renk ve hafıza kuralları (15.12.2026; dayanak `references/ogretim.md` «Renk ve hafıza», kanıt `docs/kanitlar.md`):**
+**Renk ve hafıza kuralları (15.12.2026, tam metin okumasıyla düzeltildi; dayanak `references/ogretim.md` «Renk ve hafıza», kanıt `docs/kanitlar.md`):**
 
 1. **Tek kod, her belgede aynı.** KİM `#1d4ed8` mavi · FİİL `#b91c1c` kırmızı · GERİSİ `#15803d` yeşil. Pano, fiş, oyun
-   afişi ve konu notu aynı kodu kullanır; şablon başına ayrı palet açılmaz. Renk ancak öğrenirken ve sınarken aynı
-   olduğunda hatırlamaya yardım eder; yalnız birinde olursa zarar verebilir.
-2. **Renk yazıda, zemin beyaz.** KİM · FİİL · GERİSİ ve eril/dişil renkli yazı ile verilir, gerekirse ince alt çizgi ya da
-   üst kenar eklenir. Geniş renkli zemin (tablo sütunu, sayfa boyu kutu dolgusu) hatırlamaya katkı vermez, okunaklılığı ve
-   baskıda mürekkebi düşürür; yalnız tek uyarı kutusu ve başlık şeridi açık tonlu zemin alabilir.
-3. **Renk tek ipucu değil.** Sınav kâğıdı siyah-beyazdır: renkli bilgi yazıyla da verilir (etiket, `le`/`la`, kalın).
-   «Kendini dene» bölümü öğrenme bölümüyle aynı renkleri kullanır.
-4. **İki kod bir tabloda karışmaz.** Eril mavi / dişil kırmızı kodu KİM mavi / FİİL kırmızı ile aynı tonları paylaşır;
-   ikisi aynı tablo ya da cümle kutusunda birlikte kullanılmaz.
-5. **Vurgu az.** Bir sayfada vurgulanan öğe azsa işaretleme etkisi korunur; her şeyi renklendirmek etkiyi siler.
+   afişi ve konu notu aynı kodu kullanır; şablon başına ayrı palet açılmaz.
+2. **Aynı renk sayfada tek anlam.** Kırmızı FİİL ise aynı sayfada dişil ya da tuzak için kullanılmaz; mavi KİM ise eril
+   için kullanılmaz. Eril/dişil `le` · `la` yazısıyla (gerekirse simgeyle), tuzak 🪤 simgesi ve kutu kenarıyla verilir.
+   Eril mavi / dişil kırmızı kodu yalnız KİM · FİİL · GERİSİ renklerinin hiç geçmediği tabloda kullanılabilir.
+3. **Renk tek ipucu değil.** Renkli her öğe etiketle (`KİM`, `le`/`la`), kalınla ya da sütun sırasıyla da ayrılır.
+   Kırmızı ile yeşilin açıklık farkı 1,3:1'dir; erkeklerin yaklaşık %8'i bu ikisini karıştırabilir.
+4. **Sınama: önce aynı renklerle, son tur renksiz.** Renk öğrenirken ve sınarken aynıysa yardım eder; renkli öğrenip
+   renksiz sınanmak en kötü sonucu verdi. Sınav kâğıdı siyah-beyaz olduğu için «Kendini dene»nin son turu renksiz
+   yazılır (öneri: kaynak desteği azaltmayı önerir, denememiştir).
+5. **Zemin: hafıza için değil, okunaklılık için.** Renkli zeminin hatırlamaya yardım ettiği gösterilmedi (tek deney,
+   çekinceli); zararlı olduğu da gösterilmedi. Açık tonlu sütun ya da kutu zemini, başlık ve etiketle birlikte ve yazı
+   kontrastı ≥ 4,5:1 kalarak kullanılabilir; koyu ya da doygun geniş zemin kullanılmaz (okunaklılık, baskı).
+6. **Vurgu az.** İşaretleme, sayfada az öğe işaretliyse çalışır; her şeyi renklendirmek etkiyi siler.
 
 | Sınıf | Anlamı | Zemin | Yazı / Kenar | Kullanıldığı yer |
 |---|---|---|---|---|
