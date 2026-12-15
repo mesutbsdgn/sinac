@@ -199,6 +199,7 @@ Eşikler `scripts/ogretim_denetim.py` başında sabittir; değişiklik bu tabloy
 | **Etkili teknikler** (Dunlosky 2013) | On teknikten yalnız **kendini sınama** ve **aralıklı tekrar** yüksek fayda; yeniden okuma ve vurgulama düşük *(elle doğrulandı)* | Her konu kapalı kitap sınamayla biter; tekrar günlere yayılır; "tekrar oku" çalışma sayılmaz | Dunlosky ve ark. 2013 (Psychol. Sci. Public Interest 14/1) |
 | **Kelime** (Nation) | Kelimeyi bilmek = biçim–anlam–kullanım; seçim sıklığa göre; başlangıçta ana dil karşılığı en etkili anlam yolu | Kelime cümle/kalıp içinde; her yabancı ögenin yanında ana dil karşılığı ve okunuşu | Nation 2001/2013 (Learning Vocabulary in Another Language) |
 | **Kalıp** (Lewis; Boers) | Kalıplar tek parça öğrenilir ve üretim turunda pekişir | Selamlaşma/tanıtma gibi kalıplar bütün verilir; her kalıba en az bir üretim turu | Lewis 1993; Boers & Lindstromberg 2012 |
+| **Renk ve hafıza** | Renk dikkati artırarak hatırlamayı biraz iyileştirebilir; etkisi renk **öğrenirken ve sınarken aynı** olduğunda görülür, yalnız birinde varsa zarar verebilir. Renkli öğe **beyaz zeminde** renkli zemindekinden iyi hatırlanır; konuyla ilgili zemin rengi tek başına hatırlama ipucu olmadı. Önemli öğeyi işaretlemek öğrenmeyi artırır (d = 0,38). Dil bilgisi renk kodu (cinsiyet, hâl) gecikmeli testte kalıcılığı korudu | Tek renk kodu bütün belgelerde; renk yazıda, zemin beyaz; renk tek ipucu değil (sınav siyah-beyaz); «Kendini dene» aynı renklerle; vurgu az | Dzulkifli & Mustafar 2013 (derleme); Meusel ve ark. 2024 (Skulmowski 2022 aktarımı); Alpizar ve ark. 2020 (meta-analiz); Arzt & Kost 2016; Kohler 2009 (tez) |
 | **İkili kodlama** (Paivio) | Görsel somut kelimede ek bellek katmanı verir; çevirinin yerini tutmaz | Görsel yalnız somut kelimede; süs görsel yok | Clark & Paivio 1991 |
 | **Sınav ızgarası** *(örnek: DELF A1 / CEFR A1)* | Yazma: form (10 puan) + en az **40 kelimelik** mesaj (15 puan; 5 ölçüt). **19 kelime ve altı = 0 puan** *(elle doğrulandı)* | Sınav belgesinde görev tipleri, kelime sayısı ve hitap/veda kuralı açık; metin sınırın güvenle üstünde | FEI DELF A1 Grille PE; CEFR Companion Volume 2020 |
 | **Okunabilirlik** | Kılavuzlar en küçük okunur gövde boyunda 12 pt basılıda birleşiyor; tabloda 8 pt altı "çok küçük" | Tablet PDF'inde gövde ≥ 11 pt, tablo ≥ 9 pt; 8 pt altı yayın yok; tablo sade | Australian Government Style Manual — Tables; RNIB/WCAG özetleri |
@@ -232,13 +233,15 @@ Bu değerler öneri olarak anılabilir ama betik eşiği ya da HATA/UYARI gerek�
 - [ ] **Kendini sınama:** konu sonunda kapalı kitap bölümü; cevaplar ayrı yerde; boşluk sayısı cevapla uyumlu
 - [ ] **Aralıklı tekrar:** belge ya da program konuya günler sonra dönüşü söylüyor
 - [ ] **Tekrar yok:** aynı kural iki yerde anlatılmıyor
+- [ ] **Renk:** tek renk kodu (Ortak dil) kullanıldı; renk yazıda, geniş renkli zemin yok; renkli bilgi yazıyla da var;
+      «Kendini dene» aynı renklerle. Betik bunu ölçmez: kaynaklarda sayısal eşik yok, bu yüzden yalnız elle madde
 - [ ] **Ortak dil:** aşağıdaki şablon kullanıldı
 
 ## Ortak dil şablonu — bütün belgelerde aynı
 
 | Öğe | Standart |
 |---|---|
-| Cümle şeması | **KİM** (mavi) · **FİİL** (kırmızı) · **GERİSİ** (yeşil); renk her belgede aynı anlama gelir |
+| Cümle şeması | **KİM** (mavi `#1d4ed8`) · **FİİL** (kırmızı `#b91c1c`) · **GERİSİ** (yeşil `#15803d`); renk her belgede aynı anlama gelir, renkli yazı beyaz zeminde; eril/dişil kodu aynı tabloda bununla karışmaz |
 | Üç sütun | **Yabancı · Okunuş · Türkçe** (ezber tablosu); Türkçe sütunu kapatılıp kendini sınamaya uygun |
 | Okunuş | Türkçe harfle, eğik çizgi arasında: `/jö mapel/` *(örnek, Fransızca)*; IPA yalnız Türkçede olmayan ses için |
 | Kutular | 🪤 tuzak · 💡 püf nokta · ✍️ yazma / kaynağı yazara ait · 🎤 konuşma · ❓ soru · ✅ kendini dene |

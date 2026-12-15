@@ -48,11 +48,25 @@ Tüm pano ve fiş rehberlerinde sağ kenar not şeridi kapatılır: `body { bord
 
 WCAG 1.4.1 gereği renk **tek başına** bilgi taşıyamaz; yanında daima başlık, etiket (`KİM`, `HASTALIK`, `Sen`) ya da simge bulunur.
 
+**Renk ve hafıza kuralları (15.12.2026; dayanak `references/ogretim.md` «Renk ve hafıza», kanıt `docs/kanitlar.md`):**
+
+1. **Tek kod, her belgede aynı.** KİM `#1d4ed8` mavi · FİİL `#b91c1c` kırmızı · GERİSİ `#15803d` yeşil. Pano, fiş, oyun
+   afişi ve konu notu aynı kodu kullanır; şablon başına ayrı palet açılmaz. Renk ancak öğrenirken ve sınarken aynı
+   olduğunda hatırlamaya yardım eder; yalnız birinde olursa zarar verebilir.
+2. **Renk yazıda, zemin beyaz.** KİM · FİİL · GERİSİ ve eril/dişil renkli yazı ile verilir, gerekirse ince alt çizgi ya da
+   üst kenar eklenir. Geniş renkli zemin (tablo sütunu, sayfa boyu kutu dolgusu) hatırlamaya katkı vermez, okunaklılığı ve
+   baskıda mürekkebi düşürür; yalnız tek uyarı kutusu ve başlık şeridi açık tonlu zemin alabilir.
+3. **Renk tek ipucu değil.** Sınav kâğıdı siyah-beyazdır: renkli bilgi yazıyla da verilir (etiket, `le`/`la`, kalın).
+   «Kendini dene» bölümü öğrenme bölümüyle aynı renkleri kullanır.
+4. **İki kod bir tabloda karışmaz.** Eril mavi / dişil kırmızı kodu KİM mavi / FİİL kırmızı ile aynı tonları paylaşır;
+   ikisi aynı tablo ya da cümle kutusunda birlikte kullanılmaz.
+5. **Vurgu az.** Bir sayfada vurgulanan öğe azsa işaretleme etkisi korunur; her şeyi renklendirmek etkiyi siler.
+
 | Sınıf | Anlamı | Zemin | Yazı / Kenar | Kullanıldığı yer |
 |---|---|---|---|---|
-| `.k` | **KİM** (özne) | `#e2f2f1` | `#0b7a75` (kalın) | Cümle formülü ve `table.blok` |
-| `.f` | **FİİL** (çekimli eylem / lokomotif) | `#fbeee0` | `#b35f0c` (kalın) | Cümle formülü ve `table.blok` |
-| `.g` / `.s` | **GERİSİ** (nesne, yer, zaman, vagon fiil) | `#e5f2e7` | `#2d7a3a` (kalın) | Cümle formülü ve değişebilen boşluk |
+| `.k` | **KİM** (özne) | beyaz | `#1d4ed8` (kalın, alt çizgi) | Cümle formülü ve `table.blok` |
+| `.f` | **FİİL** (çekimli eylem / lokomotif) | beyaz | `#b91c1c` (kalın, alt çizgi) | Cümle formülü ve `table.blok` |
+| `.g` / `.s` | **GERİSİ** (nesne, yer, zaman, vagon fiil) | beyaz | `#15803d` (kalın, alt çizgi) | Cümle formülü ve değişebilen boşluk |
 | `.s-sq` | Kural / soru sütunu | — | `border-top: 3pt solid #1d4f91` | `.izgara` sütun başlığı |
 | `.s-sk` | Karşılaştırma / ipucu sütunu | — | `border-top: 3pt solid #5a3f8f` | `.izgara` sütun başlığı |
 | `.s-ql` | Kullanım / kalıp sütunu | — | `border-top: 3pt solid #2d7a3a` | `.izgara` sütun başlığı |

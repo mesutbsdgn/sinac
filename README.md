@@ -390,6 +390,7 @@ Sınaç dil sadeleştirmez; o iş kardeş becerisi [Durulaç](https://github.com
 
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v2.3.2 | 15 Ara 2026 | Renk ve hafıza: dört kaynaklı yeni dayanak («Renk ve hafıza»); KİM mavi · FİİL kırmızı · GERİSİ yeşil tek kod olarak bütün şablonlara işlendi (pano ve oyun afişi şablonları ayrı paletler kullanıyordu); renk yazıda, zemin beyaz; eril/dişil kodu aynı tabloda karışmaz; elle kontrol listesine «Renk» maddesi. Betik değişmedi (kaynaklarda sayısal eşik yok). |
 | v2.3.1 | 3 Ara 2026 | Sormadan karar verme ve düzeltme defteri (`--duzeltme-ekle`). Qwen4 Max incelemesinden doğrulanan hatalar: hikâye oyunu bulgularında satır numarası, bitişik yinelemede yanlış alarm, rapor yazılamayınca çökme, geçersiz `turkce:` değeri; belge ve Fransızca içerik düzeltmeleri |
 | v2.3.0 | 3 Ara 2026 | Fransızca hikâyeli oyun afişi (`assets/fransizca-hikaye-oyunu-sablon.md` + 13 illüstrasyon), 29 konuluk oyun ve görsel rehberi, sağlayıcıdan bağımsız görsel üretimi (`scripts/gorsel_uret.py`), kaynak politikası ve kitaplık araması (`scripts/fransizca_kaynak.py`). Denetçi çekirdeği değişmedi |
 | v2.2.0 | 1 Ara 2026 | Fransızca hazırlık ve afiş/sınıf fişi metodu (`references/fransizca-hazirlik.md`, `references/fransizca-afis.md`, `assets/fransizca-*.md`, `scripts/fransizca_hazirlik.py`); PDF metin taramasında ardışık liste `None + 1` çökmesi ve satır kimliği düzeltmesi |

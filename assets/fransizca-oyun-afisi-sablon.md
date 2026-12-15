@@ -141,9 +141,9 @@ html, body {
 .pq { color: #c2410c; font-weight: 900; }
 .al { color: #1d4ed8; font-weight: 900; }
 .dc { color: #15803d; font-weight: 900; }
-.k { background: #dcfce7; color: #065f46; font-weight: 800; padding: 0 .8mm; border-radius: .8mm; }
-.f { background: #ffedd5; color: #9a3412; font-weight: 800; padding: 0 .8mm; border-radius: .8mm; }
-.g { background: #dbeafe; color: #1e40af; font-weight: 800; padding: 0 .8mm; border-radius: .8mm; }
+.k { color: #1d4ed8; font-weight: 800; border-bottom: 1.2pt solid #1d4ed8; padding: 0 .4mm; }   /* renk kodu: Sınaç ogretim.md «Ortak dil» */
+.f { color: #b91c1c; font-weight: 800; border-bottom: 1.2pt solid #b91c1c; padding: 0 .4mm; }
+.g { color: #15803d; font-weight: 800; border-bottom: 1.2pt solid #15803d; padding: 0 .4mm; }
 
 /* ── 3. ORTA YILAN (SERPANTİN) OYUN TAHTASI + SVG KIVRIMLI MAVİ YOL + AHŞAP TABELALAR ── */
 .tahta-cerceve {

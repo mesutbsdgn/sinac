@@ -24,11 +24,16 @@ DeepSeek/Qwen çalışanları, 67 bağımsız kaynak, 249 bulgu: 151 doğruland�
 | Coğrafya: kuzey oku | National Geographic Education | "If only one arrow is used, the arrow usually points north." | oto |
 | Görsel: renk tek taşıyıcı değil | [WCAG 2.2, SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color) | "Color is not used as the only visual means of conveying information" | oto |
 | Görsel: kontrast | WCAG 2.2 SC 1.4.3 / 1.4.11 | metin 4.5:1, büyük metin ve grafik öğe 3:1 | oto |
+| Renk: renkli nesne beyaz zeminde daha iyi; beyaz zemin daha yüksek hatırlama | [Dzulkifli & Mustafar 2013, Malays J Med Sci 20(2)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3743993/) | "coloured object with non-coloured background have better memory retention" | exa |
+| Renk: kodlama ve sınamada aynı renk | aynı derleme | "the consistency of the colours used during encoding and retrieval phases" | exa |
+| Renk: zemin rengi tek başına ipucu değil; renk kodu yalnız bir aşamada zararlı | [Meusel ve ark. 2024, Educ Inf Technol](https://link.springer.com/article/10.1007/s10639-024-12460-1) | "relying solely on the background color as a retrieval cue is insufficient" · Skulmowski 2022: "detrimental to learning when used only in one of the two phases" | exa |
+| Renk: işaretleme öğrenmeyi artırır | [Alpizar, Adesope & Wong 2020, ETR&D](https://link.springer.com/article/10.1007/s11423-020-09748-7) | "signaling is associated with increased learning outcomes (d = .38, p < .01)" | exa |
+| Renk: dil bilgisi renk kodu kalıcı | [Arzt & Kost 2016, Unterrichtspraxis](https://onlinelibrary.wiley.com/doi/10.1111/tger.10207) | "color-coding might be the most effective, while also the least work-intensive, technique" | exa |
 | Görsel: süs görsel zararlı | Rey 2012 meta-analizi (Tislar & Steelman 2021 aktarımı, PMC8442593) | "weighted mean effect size of d = 0.30" (hatırlama) | oto |
 | Görsel: etiket yanında | eddl.tru.ca (Mayer bitişiklik özeti); Noetel ve ark. 2021 meta-meta-analiz | "The largest benefits were for … temporal/spatial contiguity, and signaling." | oto |
 | Tarih: kendini sınama | Frontiers (ilkokul tarih metni) | test %67,0 · yeniden okuma %48,6 | oto |
 
-`oto` = quoteproof `dogrula.py` alıntıyı sayfada buldu; Claude ayrıca açmadı.
+`oto` = quoteproof `dogrula.py` alıntıyı sayfada buldu; Claude ayrıca açmadı. `exa` = alıntı Exa aramasının döndürdüğü sayfa metninde geçiyor (15.12.2026); tam metin okunmadı. Renk kuralları bu yüzden yalnız şablon ve elle madde oldu, betik eşiği değil.
 
 ## Açılamayan kaynaklar — kurala alınmadı
 

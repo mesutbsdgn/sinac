@@ -18,9 +18,9 @@ body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1e29
 h1 { font-size: 1.45rem !important; margin: 0 0 1.2mm !important; color: #0f3d56; }
 h1 small { font-weight: 400; color: #5b6670; font-size: .82em; }
 .giris { background: #eef4f7; border-left: 3pt solid #0f3d56; border-radius: 1.5mm; padding: 1.2mm 3mm; margin: 0 0 1.8mm; line-height: 1.32; color: #0f3d56; }
-.k { background: #e2f2f1; color: #0b7a75; font-weight: 700; padding: .1mm 1.2mm; border-radius: 1mm; }
-.f { background: #fbeee0; color: #b35f0c; font-weight: 700; padding: .1mm 1.2mm; border-radius: 1mm; }
-.g { background: #e5f2e7; color: #2d7a3a; font-weight: 700; padding: .1mm 1.2mm; border-radius: 1mm; }
+.k { color: #1d4ed8; font-weight: 700; border-bottom: 1.2pt solid #1d4ed8; padding: 0 .4mm; }   /* renk kodu: Sınaç ogretim.md «Ortak dil»; zemin beyaz, renk yazıda */
+.f { color: #b91c1c; font-weight: 700; border-bottom: 1.2pt solid #b91c1c; padding: 0 .4mm; }
+.g { color: #15803d; font-weight: 700; border-bottom: 1.2pt solid #15803d; padding: 0 .4mm; }
 .m { color: #1d4f91; font-weight: 700; } .d { color: #a3223f; font-weight: 700; } .c { color: #2d7a3a; font-weight: 700; }
 s { color: #a3223f; }
 .izgara { display: grid; column-gap: 1.4%; }
@@ -43,9 +43,9 @@ table.blok { width: auto !important; border-collapse: separate !important; borde
 table.blok td { border: none !important; text-align: center; padding: .6mm 1.6mm !important; }
 table.blok tr.fr td { font-size: 1.04rem; font-weight: 700; border-radius: 1.4mm; }
 table.blok tr.tr td { font-size: .88rem; color: #3c4750; }
-table.blok td.k { background: #e2f2f1; color: #0b7a75; }
-table.blok td.f { background: #fbeee0; color: #b35f0c; }
-table.blok td.g { background: #e5f2e7; color: #2d7a3a; }
+table.blok td.k { background: #fff; color: #1d4ed8; border-top: 2pt solid #1d4ed8; }
+table.blok td.f { background: #fff; color: #b91c1c; border-top: 2pt solid #b91c1c; }
+table.blok td.g { background: #fff; color: #15803d; border-top: 2pt solid #15803d; }
 table.kw { table-layout: fixed; width: 100%; }
 table.kw td { width: auto !important; text-indent: 0 !important; border-bottom: .4pt solid #dde3e7; }
 table.kw td.f2 { font-weight: 700; color: #0f3d56; }
