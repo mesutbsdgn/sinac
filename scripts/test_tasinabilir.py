@@ -1,5 +1,6 @@
 """Sohbet, Agent Skills, Claude Code ve yerel MCP dağıtım denetimleri."""
 import asyncio
+import codecs
 import importlib.util
 import json
 from pathlib import Path
@@ -29,7 +30,11 @@ class Paket(unittest.TestCase):
 
     def test_rehber(self):
         kaynak = (self.beceri / "SINAC-CHATGPT.md").read_bytes()
-        self.assertEqual((self.kok / "SINAC-CHATGPT.txt").read_bytes(), kaynak)
+        txt = (self.kok / "SINAC-CHATGPT.txt").read_bytes()
+        self.assertTrue(txt.startswith(codecs.BOM_UTF8))
+        self.assertEqual(txt.decode("utf-8-sig"), kaynak.decode("utf-8"))
+        self.assertIn("Sınaç", txt.decode("utf-8-sig"))
+        self.assertFalse(kaynak.startswith(codecs.BOM_UTF8))
         self.assertEqual((self.kok / "SINAC-CHATGPT.md").read_bytes(), kaynak)
 
     def test_beceri(self):

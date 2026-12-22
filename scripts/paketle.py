@@ -29,7 +29,9 @@ def paketle(hedef):
         raise ValueError("Şablon ve görsel bulunamadı. Git çalışma kopyasını kullanın.")
     rehber = (KOK / "SINAC-CHATGPT.md").read_text(encoding="utf-8")
     for uzanti in ("txt", "md"):
-        (hedef / ("SINAC-CHATGPT." + uzanti)).write_bytes(rehber.encode("utf-8"))
+        # Kodlama bilgisi iletilmediğinde TXT okuyucularının UTF-8 algılamasına yardımcı ol.
+        kodlama = "utf-8-sig" if uzanti == "txt" else "utf-8"
+        (hedef / ("SINAC-CHATGPT." + uzanti)).write_bytes(rehber.encode(kodlama))
     surum = re.search(r'(?m)^  version: "([0-9.]+)"$', (KOK / "SKILL.md").read_text(encoding="utf-8"))
     if not surum or surum[1] not in rehber.splitlines()[0]:
         raise ValueError("SKILL.md ve sohbet rehberi sürümlerini kontrol edin.")
