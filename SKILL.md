@@ -1,7 +1,7 @@
 ---
 name: sinac
 description: "Sınaç — ders notu, konu anlatımı, rehber, çalışma kâğıdı, ezber/kelime listesi ve öğrenci PDF'ini (Türkçe ya da İngilizce) kanıta dayalı 8 boyutlu ölçekle denetler (doğruluk, hedef uyumu, seviye, ezber ve kavrama, okunaklılık, sıra ve akış, kendini sınama, verimlilik) ve üç durumlu karar verir (yayına engel var / denetim eksik / uygun), bulguları satır numarasıyla gösterir. Belgenin dilini, bilim dalını (32 alan: tıp ve 7 sağlık dalı, psikoloji, matematik, fen, mühendislik, bilgisayar, hukuk, iktisat, tarih, ilahiyat, edebiyat, yabancı dil…) ve biçimini kendisi tanır. Sağlıkta doz yazımı (5,0 mg), doz hesabı, ISMP kısaltmaları, hasta kimliği ve TC no alandan bağımsız denetlenir. Fransızca belge, pano ve sınıf fişi üretirken hazırlık/afiş rehberi ve şablon sunar. Audits study notes and teaching PDFs: use when asked to check, audit or score lecture notes; 'ders notumu denetle', 'bu PDF öğretir mi', 'Fransızca pano/fiş hazırla', 'Sınaç'."
-version: "2.3.3"
+version: "2.3.4"
 metadata:
   author: mesutbsdgn
   tags: [education, teaching-materials, medical-education, quality-check, turkish, french]
@@ -102,7 +102,8 @@ kullanılmadığını söyle. Ayrıntı: `references/fransizca-hazirlik.md` §2.
    `assets/fransizca-oyun-afisi-sablon.md`, sunucu/harita/sahne tabanlı *Activité orale XL* afişi için
    `assets/fransizca-etkinlik-afisi-sablon.md` + `assets/afis-gorsel/` + `scripts/fransizca_afis_uret.py` (Playwright
    Chromium ile 3B parlak kapsül + metinsiz illüstrasyon katmanı; düz beyaz tablo üretme) kullan.
-6. **Ön-kontrol + Sınaç ölçümü:** taslağı teslim etmeden önce hem ev stili ön-kontrolünü hem 8 boyutlu Sınaç kapısını
+6. **Kaynak afişi yeniden üretirken** önce kaynakta görülen hedefleri, kalıpları, örnek sayılarını, görevleri, kartları ve görselleri envantere al. `references/afis-kapsam.md` uyarınca `BELGE.kapsam.json` oluştur, ön bilgiye `kapsam: zorunlu` ekle. Tasarım değişince eşdeğer bölümlerin seçicilerini eşleştir. PDF'yi kaynakla yan yana incele ve kanıtları `BELGE.inceleme.json` dosyasına yaz. `fransizca_hazirlik.py --json` çıktısında üst düzey `karar` geçerlidir. Çekirdek puanını tek başına yayın onayı olarak sunma. Kaynak veya karşılaştırma yoksa kapsamı ölçülmedi diye bildir.
+7. **Ön-kontrol + Sınaç ölçümü:** taslağı teslim etmeden önce hem ev stili ön-kontrolünü hem 8 boyutlu Sınaç kapısını
    çalıştır; PDF üretildiyse sayfa görüntülerini gözle denetle:
    ```bash
    python3 <beceri kökü>/scripts/fransizca_hazirlik.py BELGE.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi|hikaye-oyunu] [--pdf BELGE.pdf]

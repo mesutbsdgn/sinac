@@ -13,7 +13,7 @@ Bu betik iki hazırlık görevini yürütür:
 
 Kullanım:
   python3 scripts/fransizca_hazirlik.py --ara "parce que" [--proje-kok DIZIN] [--json]
-  python3 scripts/fransizca_hazirlik.py BELGE.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi|hikaye-oyunu|genel] [--pdf BELGE.pdf] [--yil YYYY] [--json]
+  python3 scripts/fransizca_hazirlik.py BELGE.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi|hikaye-oyunu|genel] [--pdf BELGE.pdf] [--kapsam PROFIL.json] [--yil YYYY] [--json]
 """
 from __future__ import annotations
 
@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import afis_kapsam
 import ogretim_denetim as od  # noqa: E402
 
 KIPLER = ("otomatik", "gunluk", "pano", "afis-rehber", "oyun-afisi", "etkinlik-afisi", "hikaye-oyunu", "genel")
@@ -824,7 +825,7 @@ def yazdir_denetim(ad: str, haz: dict, sinac: dict) -> None:
         yer = f"satır {b['satir']} · " if b["satir"] else ""
         print(f"  {isaret[b['duzey']]} {b['duzey']} · {yer}{b['mesaj']} → {b['oneri']}  [{b['kural']}]")
     print(f"  ── Sınaç 8 boyut özeti (alan: {sinac['alan_adi']}, dil: {sinac['dil']}) ──")
-    print(f"  Karar: {sinac['karar']} · {sinac['toplam']}/{sinac['azami']} ({sinac['olculen_boyut']}/8 boyut ölçüldü)")
+    print(f"  Çekirdek karar: {sinac['karar']} · {sinac['toplam']}/{sinac['azami']} ({sinac['olculen_boyut']}/8 boyut ölçüldü)")
     for x in sinac["bulgular"][:8]:
         yer = f"satır {x['satir']} · " if x.get("satir") else ""
         print(f"  [{x['duzey']}] {yer}{x['boyut']}: {x['mesaj']}  [{x['kural']}]")
@@ -835,6 +836,7 @@ def main(argv: list[str]) -> int:
         "ara": None,
         "proje_kok": ".",
         "kip": "otomatik",
+        "kapsam": None,
         "pdf": None,
         "yil": None,
         "json": False,
@@ -843,7 +845,7 @@ def main(argv: list[str]) -> int:
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a in ("--proje-kok", "--kip", "--pdf", "--yil"):
+        if a in ("--proje-kok", "--kip", "--pdf", "--yil", "--kapsam"):
             if i + 1 >= len(argv):
                 print(f"{a} değer ister", file=sys.stderr)
                 return 2
@@ -930,15 +932,37 @@ def main(argv: list[str]) -> int:
     haz = hazirlik_denetle(metin, md.name, arg["kip"])
     yil = int(arg["yil"]) if arg["yil"] else None
     sinac = od.denetle(metin, olcum, "dil", "fr", yil, pdf_metin, pdf_olculemedi)
-    birlesik = {"md": str(md), "hazirlik": haz, "sinac": sinac}
+    profil = Path(arg["kapsam"]) if arg["kapsam"] else md.with_suffix(".kapsam.json")
+    kapsam = None
+    zorunlu = od.on_bilgi(metin)[0].get("kapsam", "").strip().lower() == "zorunlu"
+    if zorunlu or arg["kapsam"] or profil.is_file():
+        try:
+            kapsam = afis_kapsam.denetle(md, pdf, profil, metin)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            print(f"Kapsam profili veya inceleme kaydı okunamadı: {exc}", file=sys.stderr)
+            return 2
+        haz["bulgular"].extend(kapsam["bulgular"])
+        haz["hata_sayisi"] += len(kapsam["bulgular"])
+    karar = sinac["karar"]
+    if haz["hata_sayisi"]:
+        karar = "yayına engel var"
+    elif kapsam and kapsam["elle_bekleyen"] and karar == "tanımlı kapsamda uygun":
+        karar = "karar için denetim eksik"
+    birlesik = {"md": str(md), "hazirlik": haz, "sinac": sinac, "karar": karar, "kapsam": kapsam}
     if arg["json"]:
         print(json.dumps(birlesik, ensure_ascii=False, indent=1))
     else:
         yazdir_denetim(md.name, haz, sinac)
 
-    if sinac["karar"] == "yayına engel var" or haz["hata_sayisi"] > 0:
+        if kapsam:
+            print("  Bekleyen görsel ve içerik kontrolleri:", ", ".join(kapsam["elle_bekleyen"]) or "yok")
+            print("  İnceleme kimliği:", kapsam["kimlik"])
+        elif haz["kip"] in ("etkinlik-afisi", "oyun-afisi", "hikaye-oyunu", "pano"):
+            print("  Kaynakla kapsam karşılaştırması ve görsel sadakat ölçülmedi.")
+        print("  Birleşik karar:", karar)
+    if karar == "yayına engel var":
         return 1
-    if sinac["karar"] == "karar için denetim eksik":
+    if karar == "karar için denetim eksik":
         return 3
     return 0
 

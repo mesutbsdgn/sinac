@@ -320,6 +320,8 @@ python3 scripts/fransizca_afis_uret.py AFIS.md --cikti AFIS.pdf --png AFIS.png
 python3 scripts/fransizca_hazirlik.py AFIS.md [--kip otomatik|gunluk|pano|afis-rehber|oyun-afisi|etkinlik-afisi] [--pdf AFIS.pdf]
 ```
 
+**[Kaynak afişle karşılaştırma](references/afis-kapsam.md)** için AFIS.kapsam.json kullanılır. Üst düzey karar ön kontrolü, kapsamı, görsel incelemeyi ve çekirdek sonucunu birlikte değerlendirir.
+
 ## Kurulum
 
 ```bash
@@ -339,6 +341,7 @@ Python 3.9+, yalnız standart kütüphane, ağ yok (tek istisna: isteğe bağlı
 | `test_f3.py` | 89 test | Birim dil tahmini, dile duyarlı eşleştirme, sözlük, alan grupları, yeni kurallar |
 | `test_karsi_ornekler.py` | 1 test, 211 karşı örnek | Regresyon kümesi |
 | `test_sinama.py` | 75 test | v2.1.1–2.2.0: ünite dozları, düzyazı ve tablo doz hesabı, lab eşleme, hasta kimliği, öğretici örnek, PDF liste/satır kimliği, hız |
+| `test_afis_kapsam.py` | 11 test | Kapsam, görsel, belge değişikliği ve karar kontrolleri |
 | `test_fransizca_hazirlik.py` | 29 test, 24 kör karşı örnek | Fransızca kaynak tarama, noktalı `İ`, HTML/Markdown ve çok satırlı CSS kuralları, yılan tahta ve sahne afişi kontrolleri, 4 şablon |
 | `test_altin.py` | 1 test, 8 küme, 178 belge | Karar, kaçan ENGEL ve yanlış ENGEL kilitli |
 
@@ -390,6 +393,7 @@ Sınaç dil sadeleştirmez; o iş kardeş becerisi [Durulaç](https://github.com
 
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v2.3.4 | 22 Ara 2026 | Fransızca afişlerde kaynak kapsamı, baskıya bağlı inceleme kaydı ve birleşik karar eklendi. |
 | v2.3.3 | 15 Ara 2026 | Renk ve hafıza kuralı tam metin okumasıyla düzeltildi: «renkli zemin katkı vermez» yumuşatıldı (tek deney, çekinceli; açık tonlu zemin okunaklılık için serbest); son sınama turu renksiz (renkli öğrenip renksiz sınanmak en kötü sonuç); aynı renk sayfada tek anlam (kırmızı: FİİL, dişil ve tuzak birlikte olmaz); kırmızı–yeşil tek ayrım değil (açıklık farkı 1,3:1); «dil bilgisi renk kodu kalıcı» iddiası çelişkili bulundu ve kuraldan çıkarıldı. Kanıt tablosu: 4 tam metin, 5 özet. Betik değişmedi. |
 | v2.3.2 | 15 Ara 2026 | Renk ve hafıza: dört kaynaklı yeni dayanak («Renk ve hafıza»); KİM mavi · FİİL kırmızı · GERİSİ yeşil tek kod olarak bütün şablonlara işlendi (pano ve oyun afişi şablonları ayrı paletler kullanıyordu); renk yazıda, zemin beyaz; eril/dişil kodu aynı tabloda karışmaz; elle kontrol listesine «Renk» maddesi. Betik değişmedi (kaynaklarda sayısal eşik yok). |
 | v2.3.1 | 3 Ara 2026 | Sormadan karar verme ve düzeltme defteri (`--duzeltme-ekle`). Qwen4 Max incelemesinden doğrulanan hatalar: hikâye oyunu bulgularında satır numarası, bitişik yinelemede yanlış alarm, rapor yazılamayınca çökme, geçersiz `turkce:` değeri; belge ve Fransızca içerik düzeltmeleri |
