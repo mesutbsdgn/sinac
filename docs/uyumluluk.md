@@ -1,18 +1,22 @@
-# Sınaç 2.3.6 • Uygulamanıza göre kullanım
+# Sınaç 2.3.7 • Uygulamanıza göre kullanım
 
 ## ChatGPT, Claude veya başka bir sohbet ekranı
 
-1. [Sohbet rehberini TXT olarak indir](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CHATGPT.txt). İndirme açılmazsa [rehberin metnini](../SINAC-CHATGPT.md) kopyala.
-2. Yeni sohbet aç. Rehberi ve kişisel bilgileri çıkarılmış notu ekle. İstersen notu doğrudan yaz.
-3. Aşağıdaki mesajı gönder.
+Aşağıdaki tek mesajı kopyala. Bağlantının yanına başlatma isteğini de yaz. Rehber veya ders notu yüklemek zorunlu değildir.
 
-> Sınaç rehberini kullanarak notumu sekiz boyutta incele. Öncelikli düzeltmeleri örneklerle göster. Görmediğin sayfaları ve ölçemediğin boyutları belirt.
+```text
+Sınaç’ı bu sohbette başlat. https://raw.githubusercontent.com/mesutbsdgn/sinac/main/SINAC-CHATGPT.md rehberini sonuna kadar oku ve uygula. Tanıtım yapma. Açamazsan bunu söyle ve puansız olarak doğruluk, hedefle uyum, seviye, ezber ve kavrama, okunaklılık, sıra ve akış, kendini sınama ve verimlilik açısından incele. Notumu verdiysem doğrudan incele, vermediysem çalışma modunu bildir ve notumu iste. Dosya yüklememi şart koşma.
+```
+
+İstersen [depo adresini](https://github.com/mesutbsdgn/sinac) “Bu depodaki SINAC-CHATGPT.md rehberini oku ve Sınaç’ı başlat” isteğiyle gönder. Eski bir sürüme sabitlenmiş TXT adresi o sürümü açar. Yeni komutlar için güncel bağlantıyı kullan.
+
+Tam rehber okunduğunda kısa bir karşılama ve çalışma modu görünür. Rehbere erişilemiyorsa yalnızca mesajdaki ölçütler kullanılır. Tam akış için [rehberi](../SINAC-CHATGPT.md) sohbete kopyalayabilir veya istersen [TXT olarak indirebilirsin](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CHATGPT.txt). Komutlar sohbet içi kısaltmalardır. Örneğin “Sınaç, beni sına” ile `/sina` aynı amaçla kullanılır.
 
 Bu yol elle inceleme içindir. Özel GPT oluşturman, GitHub hesabı açman veya bilgisayarına program kurman gerekmez. Sohbet eki sonraki konuşmalara otomatik taşınmayabilir. [ChatGPT'de beceri erişimi](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) hesap ve çalışma alanına bağlıdır.
 
 ## Python çalıştırabilen sohbetler
 
-[Motorlu ZIP paketini indir](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CHATGPT.zip). Kaynağı kontrol et ve yalnızca güvendiğin paketi çalıştır. Sohbet ZIP kabul ediyorsa paketle birlikte anonim notunu yükle. Aşağıdaki isteği gönder.
+[Motorlu ZIP paketini indir](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CHATGPT.zip). Kaynağı kontrol et ve yalnızca güvendiğin paketi çalıştır. Sohbet ZIP kabul ediyorsa paketle birlikte anonim notunu yükle. Aşağıdaki isteği gönder.
 
 > Bu sohbette Python ve ZIP erişimin varsa resmi Sınaç paketini boş bir çalışma dizinine aç. sinac/SINAC-CHATGPT.md ile sinac/SKILL.md dosyalarını oku. sinac/scripts/kurulum_doktoru.py --json çalıştır. Hazırsa kendi ders notumu gerçek motorla denetle ve motorun JSON çıktısını da ver. Çalıştıramazsan bunu belirt. Elle incelemede puan verme.
 
@@ -35,7 +39,7 @@ Aynı istemcinin taradığı birden çok dizine kopyalama. [İşletim sistemine 
 
 ### Claude Code eklentisi
 
-Tek beceri yerine [Claude Code eklenti paketini](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CLAUDE-CODE.zip) de kullanabilirsiniz. Paketi boş bir klasöre açın. İçinde README.md ve .claude-plugin dizini olan klasörde `claude --plugin-dir .` çalıştırın. Bu oturumda `/sinac:sinac` ile çağırın. Bu paket Claude Code içindir. Claude web için tek beceri paketini veya sohbet rehberini seçin.
+Tek beceri yerine [Claude Code eklenti paketini](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CLAUDE-CODE.zip) de kullanabilirsiniz. Paketi boş bir klasöre açın. İçinde README.md ve .claude-plugin dizini olan klasörde `claude --plugin-dir .` çalıştırın. Bu oturumda `/sinac:sinac` ile çağırın. Bu paket Claude Code içindir. Claude web için tek beceri paketini veya sohbet rehberini seçin.
 
 ## Yerel MCP bağlantısı
 

@@ -6,29 +6,39 @@
 
 ### Ders notunu sınar: doğru mu, öğretir mi, yayınlanabilir mi?
 
-![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-345%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-349%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
 English: [README.en.md](README.en.md)
 
+## ChatGPT ve Claude • Dosya yüklemeden başla
+
+Yeni bir sohbete aşağıdaki mesajı kopyala. Ders notunu aynı mesajın sonuna ekleyebilir veya daha sonra yapıştırabilirsin.
+
+```text
+Sınaç’ı bu sohbette başlat. https://raw.githubusercontent.com/mesutbsdgn/sinac/main/SINAC-CHATGPT.md rehberini sonuna kadar oku ve uygula. Tanıtım yapma. Açamazsan bunu söyle ve puansız olarak doğruluk, hedefle uyum, seviye, ezber ve kavrama, okunaklılık, sıra ve akış, kendini sınama ve verimlilik açısından incele. Notumu verdiysem doğrudan incele, vermediysem çalışma modunu bildir ve notumu iste. Dosya yüklememi şart koşma.
+```
+
+**[Mesajı tek başına aç](BASLAT.txt)** · [Güncel rehberi oku](SINAC-CHATGPT.md) · [TXT indir](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CHATGPT.txt)
+
+Bu GitHub deposunun adresini kullanıyorsan “Sınaç’ı başlat, depodaki SINAC-CHATGPT.md dosyasını oku ve bu sohbette uygula” yaz. Depo adresi [https://github.com/mesutbsdgn/sinac](https://github.com/mesutbsdgn/sinac). Doğrudan rehbere erişmek için [ham metin](https://raw.githubusercontent.com/mesutbsdgn/sinac/main/SINAC-CHATGPT.md) bağlantısını kullanabilirsin.
+
+Bağlantı açılmazsa yukarıdaki mesajdaki sekiz ölçütle devam edebilir veya rehberi kopyalayıp yapıştırabilirsin. Bu yöntem yalnızca konuşma boyunca geçerlidir. Otomatik puan için Python motorunun çalışması gerekir.
+
+**Kısa komutlar** • `/baslat` · `/denetle` · `/duzelt` · `/yenidenuret` · `/kiyasla` · `/sina` · `/rapor` · `/yardim`
+
+## Sınaç hakkında
+
 Adı *sınamak* fiilinden gelir, kardeşi Durulaç'la aynı ekle kurulur. Hem belgeyi sınar hem de ölçeğinin en önemli boyutunu, öğrencinin kendini sınamasını anlatır. Ders notunu, konu anlatımını, rehberi ve öğrenci PDF'ini kanıta dayalı bir ölçekle denetler. Sohbet rehberiyle, Agent Skills uyumlu bir uygulamada, yerel MCP aracıyla veya terminalden kullanabilirsiniz.
 
 Belgenin **bilim dalını** ve **görsel/sözel biçimini** kendisi tanır; tıp notunu dil öğrenme ölçeğiyle, görsel bir anatomi atlasını düz metin ölçeğiyle değerlendirmez. Bulguları **satır numarası** ve kural kimliğiyle verir, üç durumlu bir karar söyler.
 
-## ChatGPT ve Claude • Kurulum yapmadan başla
-
-**[Sohbet rehberini indir (.txt)](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CHATGPT.txt)** veya [metni kopyala](SINAC-CHATGPT.md). Rehberi ve kişisel bilgileri çıkarılmış ders notunu aynı sohbete ekle. Ardından şunu yaz.
-
-> Sınaç rehberini kullanarak notumu sekiz boyutta incele. Öncelikli düzeltmeleri örneklerle göster.
-
-Bu yöntem elle incelemedir. Otomatik puan ve karar için Python motorunun çalışması gerekir.
-
 | Ortam | Kullanım |
 |---|---|
 | ChatGPT, Claude ve dosya okuyabilen sohbetler | [Tek dosya](SINAC-CHATGPT.md) |
-| Python ve ZIP erişimi olan sohbetler veya Agent Skills araçları | [Motorlu beceri paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CHATGPT.zip) |
-| Claude Code | [Yerel eklenti paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CLAUDE-CODE.zip) |
+| Python ve ZIP erişimi olan sohbetler veya Agent Skills araçları | [Motorlu beceri paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CHATGPT.zip) |
+| Claude Code | [Yerel eklenti paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CLAUDE-CODE.zip) |
 | Codex, OpenCode, Gemini CLI ve GitHub Copilot | [Beceri dizinleri](docs/uyumluluk.md) |
 | Yerel MCP istemcileri | [Metin denetimi için bağlantı](docs/uyumluluk.md#yerel-mcp-bağlantısı) |
 
@@ -377,7 +387,7 @@ PDF denetimi için Poppler, afiş üretimi için Markdown ve Playwright ile Chro
 
 ## Nasıl sınandı
 
-**Testler:** 345 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil), hepsi geçiyor.
+**Testler:** 349 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil), hepsi geçiyor.
 
 | Dosya | Sayı | Kapsam |
 |---|---|---|
@@ -386,7 +396,7 @@ PDF denetimi için Poppler, afiş üretimi için Markdown ve Playwright ile Chro
 | `test_f3.py` | 89 test | Birim dil tahmini, dile duyarlı eşleştirme, sözlük, alan grupları, yeni kurallar |
 | `test_karsi_ornekler.py` | 1 test, 211 karşı örnek | Regresyon kümesi |
 | `test_sinama.py` | 75 test | v2.1.1–2.2.0: ünite dozları, düzyazı ve tablo doz hesabı, lab eşleme, hasta kimliği, öğretici örnek, PDF liste/satır kimliği, hız |
-| `test_tasinabilir.py` | 8 test | Sohbet rehberi, taşınabilir paketler ve yerel MCP |
+| `test_tasinabilir.py` | 12 test | Sohbet rehberi, taşınabilir paketler ve yerel MCP |
 | `test_kurulum.py` | 10 test | Eksik paketler, kendi kendini sınama ve kitaplıksız çalışma |
 | `test_fransizca_kaynak.py` | 10 test | Kitap eşleştirme ve düzeltmeler |
 | `test_gorsel_uret.py` | 10 test | Görsel üretimi |
@@ -442,6 +452,7 @@ Sınaç dil sadeleştirmez; o iş kardeş becerisi [Durulaç](https://github.com
 
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v2.3.7 | 22 Ara 2026 | Bağlantıyla başlatma, çevrimdışı kısa mesaj, erişim kontrolü ve sekiz sohbet komutu. |
 | v2.3.6 | 22 Ara 2026 | Tek dosyalık sohbet rehberi, motorlu ZIP, Claude Code eklentisi, Agent Skills uyumu ve yerel MCP aracı. |
 | v2.3.5 | 22 Ara 2026 | Kurulum doktoru, örnek denetim, üç sistemde temiz kurulum testleri, kitaplıksız kullanım ve paket yönlendirmeleri. |
 | v2.3.4 | 22 Ara 2026 | Fransızca afişlerde kaynak kapsamı, baskıya bağlı inceleme kaydı ve birleşik karar eklendi. |

@@ -6,7 +6,7 @@
 
 ### Tests your study notes: are they correct, do they teach, are they fit to publish?
 
-![License](https://img.shields.io/badge/license-usage%20rights-lightgrey) ![Format](https://img.shields.io/badge/format-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-independent-brightgreen) ![Language](https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Tests](https://img.shields.io/badge/tests-345%20tests%20%2B%20235%20counterexamples-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![License](https://img.shields.io/badge/license-usage%20rights-lightgrey) ![Format](https://img.shields.io/badge/format-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-independent-brightgreen) ![Language](https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Tests](https://img.shields.io/badge/tests-349%20tests%20%2B%20235%20counterexamples-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
@@ -14,10 +14,16 @@ Türkçe: [README.md](README.md)
 
 ## ChatGPT, Claude and other assistants
 
-[Download the chat guide](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CHATGPT.txt) or [copy the text](SINAC-CHATGPT.md). Attach it with your anonymized notes, then ask “Apply the Sınaç guide to these notes and explain the top corrections in English.” The guide works as a manual review. Only a successful engine run can produce automated scores.
+Paste this message into a chat. No file upload is required.
 
-- [Skill and engine ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CHATGPT.zip) for compatible Agent Skills clients or chats with Python and ZIP access.
-- [Claude Code plugin ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CLAUDE-CODE.zip) for local use with `claude --plugin-dir .` in the extracted folder.
+> Start Sınaç in this chat. Read and apply https://raw.githubusercontent.com/mesutbsdgn/sinac/main/SINAC-CHATGPT.md in English. If unavailable, say so and review my notes manually for accuracy, goal alignment, level, comprehension, readability, flow, self-testing and efficiency. Do not invent scores. Ask for my notes only if I have not provided them.
+
+Use `/yardim` for help. These are chat instructions for this conversation only. Permanent installation and Python execution are separate steps.
+
+[Download the chat guide](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CHATGPT.txt) or [copy the text](SINAC-CHATGPT.md). Attach it with your anonymized notes, then ask “Apply the Sınaç guide to these notes and explain the top corrections in English.” The guide works as a manual review. Only a successful engine run can produce automated scores.
+
+- [Skill and engine ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CHATGPT.zip) for compatible Agent Skills clients or chats with Python and ZIP access.
+- [Claude Code plugin ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CLAUDE-CODE.zip) for local use with `claude --plugin-dir .` in the extracted folder.
 - [Client paths and local MCP setup](docs/uyumluluk.md) for Codex, Claude Code, OpenCode, Gemini CLI, GitHub Copilot and clients with stdio support.
 
 The name comes from the Turkish verb *sınamak* ("to test"), formed the same way as its sibling skill Durulaç. It tests the
@@ -365,7 +371,7 @@ The doctor tests the core auditor against an [intentionally incomplete note](orn
 
 ## How it was tested
 
-**Tests:** 345 tests (including 211 + 24 counterexamples and 8 gold/test sets, 178 documents), all passing.
+**Tests:** 349 tests (including 211 + 24 counterexamples and 8 gold/test sets, 178 documents), all passing.
 
 | File | Count | Scope |
 |---|---|---|

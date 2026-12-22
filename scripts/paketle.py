@@ -9,7 +9,7 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
 DOSYALAR = (
-    "SKILL.md", "LICENSE", "SINAC-CHATGPT.md", "docs/kurulum.md", "docs/uyumluluk.md",
+    "SKILL.md", "LICENSE", "BASLAT.txt", "SINAC-CHATGPT.md", "docs/kurulum.md", "docs/uyumluluk.md",
     "docs/kanitlar.md", "ornekler/ilk-not.md", "ornekler/ilk-rapor.md",
     "scripts/ogretim_denetim.py", "scripts/kurulum_doktoru.py", "scripts/afis_kapsam.py",
     "scripts/fransizca_hazirlik.py", "scripts/fransizca_kaynak.py",
@@ -20,6 +20,21 @@ DOSYALAR = (
 )
 
 
+KOMUTLAR = {"baslat", "denetle", "duzelt", "yenidenuret", "kiyasla", "sina", "rapor", "yardim"}
+
+
+def rehberi_dogrula(rehber, surum):
+    satirlar = rehber.strip().splitlines()
+    if (not satirlar or not satirlar[0].startswith(f"# Sınaç {surum} ")
+            or satirlar[-1] != f"Rehber sonu • Sınaç {surum}"):
+        raise ValueError("Sohbet rehberi eksik veya sürüm bilgisi farklı.")
+    komutlar = re.findall(r"^- `/([a-z]+)` — .+$", rehber, re.M)
+    if len(komutlar) != len(KOMUTLAR) or set(komutlar) != KOMUTLAR:
+        raise ValueError("Eksik veya yinelenen sohbet komutu.")
+    if re.findall(r"^(\d+)\. \*\*", rehber, re.M) != list("12345678"):
+        raise ValueError("Sekiz değerlendirme boyutu eksik veya sırası yanlış.")
+
+
 def paketle(hedef):
     hedef.mkdir(parents=True, exist_ok=True)
     # Sadece izlenen varlıklar. Çalışma klasöründeki kişisel ayarlar ve belgeler dışarıda kalır.
@@ -28,13 +43,15 @@ def paketle(hedef):
     if not varliklar:
         raise ValueError("Şablon ve görsel bulunamadı. Git çalışma kopyasını kullanın.")
     rehber = (KOK / "SINAC-CHATGPT.md").read_text(encoding="utf-8")
-    for uzanti in ("txt", "md"):
-        # Kodlama bilgisi iletilmediğinde TXT okuyucularının UTF-8 algılamasına yardımcı ol.
-        kodlama = "utf-8-sig" if uzanti == "txt" else "utf-8"
-        (hedef / ("SINAC-CHATGPT." + uzanti)).write_bytes(rehber.encode(kodlama))
     surum = re.search(r'(?m)^  version: "([0-9.]+)"$', (KOK / "SKILL.md").read_text(encoding="utf-8"))
-    if not surum or surum[1] not in rehber.splitlines()[0]:
-        raise ValueError("SKILL.md ve sohbet rehberi sürümlerini kontrol edin.")
+    if not surum:
+        raise ValueError("SKILL.md sürümü bulunamadı.")
+    rehberi_dogrula(rehber, surum[1])
+    mesaj = (KOK / "BASLAT.txt").read_text(encoding="utf-8-sig")
+    # TXT okuyucuları için UTF-8 işareti, Markdown için yalın UTF-8.
+    (hedef / "BASLAT.txt").write_bytes(mesaj.encode("utf-8-sig"))
+    (hedef / "SINAC-CHATGPT.txt").write_bytes(rehber.encode("utf-8-sig"))
+    (hedef / "SINAC-CHATGPT.md").write_bytes(rehber.encode("utf-8"))
     manifest = {"name": "sinac", "description": "Sınaç ders notu denetleyicisi",
                 "version": surum[1], "author": {"name": "mesutbsdgn"}}
 

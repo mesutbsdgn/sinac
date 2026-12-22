@@ -37,6 +37,28 @@ class Paket(unittest.TestCase):
         self.assertFalse(kaynak.startswith(codecs.BOM_UTF8))
         self.assertEqual((self.kok / "SINAC-CHATGPT.md").read_bytes(), kaynak)
 
+    def test_baslatma_mesaji(self):
+        mesaj = (self.kok / "BASLAT.txt").read_text(encoding="utf-8-sig").strip()
+        self.assertIn("https://raw.githubusercontent.com/mesutbsdgn/sinac/main/SINAC-CHATGPT.md", mesaj)
+        for dosya in ("README.md", "docs/uyumluluk.md", "BASLAT.txt"):
+            self.assertIn(mesaj, (paketle.KOK / dosya).read_text(encoding="utf-8-sig"))
+
+    def test_kesik_rehber(self):
+        s = (self.beceri / "SINAC-CHATGPT.md").read_text(encoding="utf-8")
+        with self.assertRaises(ValueError):
+            paketle.rehberi_dogrula(s.rsplit("Rehber sonu", 1)[0], s.split()[2])
+
+    def test_eksik_komut_ve_boyut(self):
+        s = (self.beceri / "SINAC-CHATGPT.md").read_text(encoding="utf-8")
+        for kusur in (s.replace("/kiyasla", "/rapor"), s.replace("4. **", "")):
+            with self.assertRaises(ValueError):
+                paketle.rehberi_dogrula(kusur, s.split()[2])
+
+    def test_eski_surum(self):
+        s = (self.beceri / "SINAC-CHATGPT.md").read_text(encoding="utf-8")
+        with self.assertRaises(ValueError):
+            paketle.rehberi_dogrula(s, "0.0.0")
+
     def test_beceri(self):
         with zipfile.ZipFile(self.kok / "SINAC-CHATGPT.zip") as z:
             self.assertIn("sinac/SKILL.md", z.namelist())
