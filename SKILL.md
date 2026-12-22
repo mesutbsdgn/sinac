@@ -1,7 +1,7 @@
 ---
 name: sinac
 description: "Sınaç — ders notu, konu anlatımı, rehber, çalışma kâğıdı, ezber/kelime listesi ve öğrenci PDF'ini (Türkçe ya da İngilizce) kanıta dayalı 8 boyutlu ölçekle denetler (doğruluk, hedef uyumu, seviye, ezber ve kavrama, okunaklılık, sıra ve akış, kendini sınama, verimlilik) ve üç durumlu karar verir (yayına engel var / denetim eksik / uygun), bulguları satır numarasıyla gösterir. Belgenin dilini, bilim dalını (32 alan: tıp ve 7 sağlık dalı, psikoloji, matematik, fen, mühendislik, bilgisayar, hukuk, iktisat, tarih, ilahiyat, edebiyat, yabancı dil…) ve biçimini kendisi tanır. Sağlıkta doz yazımı (5,0 mg), doz hesabı, ISMP kısaltmaları, hasta kimliği ve TC no alandan bağımsız denetlenir. Fransızca belge, pano ve sınıf fişi üretirken hazırlık/afiş rehberi ve şablon sunar. Audits study notes and teaching PDFs: use when asked to check, audit or score lecture notes; 'ders notumu denetle', 'bu PDF öğretir mi', 'Fransızca pano/fiş hazırla', 'Sınaç'."
-version: "2.3.4"
+version: "2.3.5"
 metadata:
   author: mesutbsdgn
   tags: [education, teaching-materials, medical-education, quality-check, turkish, french]
@@ -14,6 +14,10 @@ belirle, sonra her alanda aynı kalan ortak çekirdeği ve o alanın profilini u
 sadeleştirme bu becerinin işi değildir (o iş Durulaç'ın, `turkce-ai-durulac`).
 
 **Zorunlu okuma:** `references/ogretim.md` (8 boyut, eşikler, alan tabloları, elle kontrol listesi, ortak dil şablonu).
+
+## Kurulum kontrolü
+
+Kurulum, ilk kullanım veya eksik bağımlılık sorularında `docs/kurulum.md` dosyasını oku ve `python3 scripts/kurulum_doktoru.py` çalıştır. Örnek notun 19. satırındaki eksik cevap kasıtlıdır. İsteğe bağlı eksikleri temel kurulumdan ayrı bildir. Afiş araçlarını varsa kurulumun .venv ortamıyla çalıştır.
 
 ## Ne zaman açık, ne zaman kapalı
 
@@ -71,6 +75,8 @@ devreye girer:
 
 **Sormadan karar ver:** kaynak, kalıp, oyun ve görsel seçimini kendin yap; kalıp dosyası ya da ara onay isteme.
 Kullanıcı sonradan "şu hatalı" derse düzelt ve `fransizca_kaynak.py --duzeltme-ekle "yanlış" "doğru"` ile kaydet.
+
+**Kitaplıksız çalışma:** Kişisel kitaplık tanımlı değilse ders notu, denetim ve afiş çalışmasına devam et. `fransizca_kaynak.py --kitapliksiz --belge BELGE.md --rapor BELGE.kaynak.md` ile incelenecek ifadeleri listele. Bu durumda 3 çıkış kodu beklenir. Kaynak karşılaştırmasının yapılmadığını açıkça belirt, eşleşme sayısı verme. Kitaplık gerektiren adımları ve kalıcı düzeltme kaydını atla. Hatalı dizin verilmişse uyar.
 
 **Kaynak politikası (kitap adı verilmese de):** önce verilmiş düzeltmeler ve varsa hocanın kalıpları, sonra yereldeki gramer kitapları,
 sonra ders ve alıştırma kitapları; web yalnız şüpheli kuralı birincil sitelerden doğrulamak için; kitapta bulunmayan,
@@ -131,8 +137,7 @@ kullanılmadığını söyle. Ayrıntı: `references/fransizca-hazirlik.md` §2.
 
 ## Önkoşul
 
-`python3` 3.9+; yalnız standart kütüphane, ağ yok (tek istisna: isteğe bağlı görsel üretimi `scripts/gorsel_uret.py`). PDF ölçümü için isteğe bağlı poppler (`pdftotext`, `pdfimages`,
-`pdftoppm`).
+Temel denetim Python 3.9+ standart kütüphanesiyle çevrimdışı çalışır. PDF ölçümü için Poppler, afiş üretimi için Markdown ve Playwright ile Chrome veya Chromium gerekir. WeasyPrint yalnızca PDF için yedektir. Görsel sağlayıcıları ayrıca yapılandırılır. Ayrıntılar `docs/kurulum.md` dosyasındadır.
 
 ## Dosyalar
 

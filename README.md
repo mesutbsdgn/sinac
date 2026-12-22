@@ -6,15 +6,23 @@
 
 ### Ders notunu sınar: doğru mu, öğretir mi, yayınlanabilir mi?
 
-![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Claude%20skill-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-294%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-337%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
 English: [README.en.md](README.en.md)
 
-Adı *sınamak* fiilinden gelir, kardeşi Durulaç'la aynı ekle kurulur. Hem belgeyi sınar hem de ölçeğinin en önemli boyutunu, öğrencinin kendini sınamasını anlatır. Ders notunu, konu anlatımını, rehberi ve öğrenci PDF'ini kanıta dayalı bir ölçekle denetleyen Claude becerisidir (skill).
+Adı *sınamak* fiilinden gelir, kardeşi Durulaç'la aynı ekle kurulur. Hem belgeyi sınar hem de ölçeğinin en önemli boyutunu, öğrencinin kendini sınamasını anlatır. Ders notunu, konu anlatımını, rehberi ve öğrenci PDF'ini kanıta dayalı bir ölçekle denetler. Codex ve Claude Code içinde beceri olarak veya terminalden çalışır.
 
 Belgenin **bilim dalını** ve **görsel/sözel biçimini** kendisi tanır; tıp notunu dil öğrenme ölçeğiyle, görsel bir anatomi atlasını düz metin ölçeğiyle değerlendirmez. Bulguları **satır numarası** ve kural kimliğiyle verir, üç durumlu bir karar söyler.
+
+## Hızlı başlangıç
+
+**[Kurulum rehberi • macOS, Windows, Linux](docs/kurulum.md)** · [Örnek not](ornekler/ilk-not.md) · [Örnek rapor](ornekler/ilk-rapor.md)
+
+Codex'e şu isteği yapıştırın.
+
+> https://github.com/mesutbsdgn/sinac adresinden Sınaç becerisini kur. Önce daha önce kurulmuş mu kontrol et. Skill-installer ile --repo mesutbsdgn/sinac --path . --name sinac kullan. Kurduğun dizindeki scripts/kurulum_doktoru.py dosyasını Python ile çalıştır ve sonucu açıkla.
 
 ## İçindekiler
 
@@ -285,12 +293,12 @@ Dürüstlük notları:
 ## Kullanım
 
 ```bash
-python3 ~/.claude/skills/sinac/scripts/ogretim_denetim.py ders-notu.md   # alanı kendisi bulur
+python3 scripts/ogretim_denetim.py ders-notu.md   # alanı kendisi bulur
 python3 scripts/ogretim_denetim.py not.md --pdf not.pdf --alan tip  # PDF ölçümü, alanı zorla
 python3 scripts/ogretim_denetim.py not.md --json --yil 2026         # makine okur; değerlendirme yılı sabit
 ```
 
-Claude'da doğal dille ya da adıyla: "Sınaç, bu farmakoloji notumu denetle", "Bu PDF öğretir mi?", "Hukuk ders notum güncel mi?"
+Codex veya Claude Code içinde doğal dille ya da adıyla: "Sınaç, bu farmakoloji notumu denetle", "Bu PDF öğretir mi?", "Hukuk ders notum güncel mi?"
 
 **Yanlış alarmı susturmak** (gerekçe zorunlu; gerekçesiz susturma engeli kaldırmaz):
 
@@ -324,15 +332,36 @@ python3 scripts/fransizca_hazirlik.py AFIS.md [--kip otomatik|gunluk|pano|afis-r
 
 ## Kurulum
 
+Python 3.9+ ile temel denetim ek paket gerektirmez. Terminalden Git ile kurmak için aşağıdaki seçeneklerden birini seçin.
+
+**Codex • macOS ve Linux**
+
 ```bash
-git clone https://github.com/mesutbsdgn/sinac.git ~/.claude/skills/sinac
+git clone https://github.com/mesutbsdgn/sinac.git ~/.agents/skills/sinac
+python3 ~/.agents/skills/sinac/scripts/kurulum_doktoru.py
 ```
 
-Python 3.9+, yalnız standart kütüphane, ağ yok (tek istisna: isteğe bağlı görsel üretimi `scripts/gorsel_uret.py`; bkz. `references/gorsel-ve-oyunlastirma.md`). PDF ölçümü için isteğe bağlı poppler (`pdftotext`, `pdfimages`, `pdftoppm`).
+**Codex • Windows PowerShell**
+
+```powershell
+git clone https://github.com/mesutbsdgn/sinac.git "$HOME/.agents/skills/sinac"
+py -3 -X utf8 "$HOME/.agents/skills/sinac/scripts/kurulum_doktoru.py"
+```
+
+**Claude Code • macOS ve Linux**
+
+```bash
+git clone https://github.com/mesutbsdgn/sinac.git ~/.claude/skills/sinac
+python3 ~/.claude/skills/sinac/scripts/kurulum_doktoru.py
+```
+
+**OpenCode ve terminal** için [kurulum, güncelleme ve kaldırma rehberini](docs/kurulum.md) izleyin. Kullanım örneklerindeki bağıl yollar Sınaç klasöründen çalıştırılır.
+
+PDF denetimi için Poppler, afiş üretimi için Markdown ve Playwright ile Chrome veya Chromium gerekir. WeasyPrint yalnız PDF üretiminde yedek motordur. Kitaplığı olmayanlar `--kitapliksiz` ile kaynak eşleştirmesi yapmadan Fransızca ifadeleri listeleyebilir. Kitaplık tanımlanmadığında bu kip otomatik devreye girer.
 
 ## Nasıl sınandı
 
-**Testler:** 294 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil), hepsi geçiyor.
+**Testler:** 337 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil), hepsi geçiyor.
 
 | Dosya | Sayı | Kapsam |
 |---|---|---|
@@ -341,8 +370,11 @@ Python 3.9+, yalnız standart kütüphane, ağ yok (tek istisna: isteğe bağlı
 | `test_f3.py` | 89 test | Birim dil tahmini, dile duyarlı eşleştirme, sözlük, alan grupları, yeni kurallar |
 | `test_karsi_ornekler.py` | 1 test, 211 karşı örnek | Regresyon kümesi |
 | `test_sinama.py` | 75 test | v2.1.1–2.2.0: ünite dozları, düzyazı ve tablo doz hesabı, lab eşleme, hasta kimliği, öğretici örnek, PDF liste/satır kimliği, hız |
+| `test_kurulum.py` | 10 test | Eksik paketler, kendi kendini sınama ve kitaplıksız çalışma |
+| `test_fransizca_kaynak.py` | 10 test | Kitap eşleştirme ve düzeltmeler |
+| `test_gorsel_uret.py` | 10 test | Görsel üretimi |
 | `test_afis_kapsam.py` | 11 test | Kapsam, görsel, belge değişikliği ve karar kontrolleri |
-| `test_fransizca_hazirlik.py` | 29 test, 24 kör karşı örnek | Fransızca kaynak tarama, noktalı `İ`, HTML/Markdown ve çok satırlı CSS kuralları, yılan tahta ve sahne afişi kontrolleri, 4 şablon |
+| `test_fransizca_hazirlik.py` | 31 test, 24 kör karşı örnek | Fransızca kaynak tarama, noktalı `İ`, HTML/Markdown ve çok satırlı CSS kuralları, yılan tahta ve sahne afişi kontrolleri, 4 şablon |
 | `test_altin.py` | 1 test, 8 küme, 178 belge | Karar, kaçan ENGEL ve yanlış ENGEL kilitli |
 
 GitHub Actions bu testleri Python 3.10 ve 3.13'te çalıştırır (Ubuntu 26.04 imajında 3.9 yok); Python 3.9.6'da yerelde sınandı.
@@ -393,6 +425,7 @@ Sınaç dil sadeleştirmez; o iş kardeş becerisi [Durulaç](https://github.com
 
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v2.3.5 | 22 Ara 2026 | Kurulum doktoru, örnek denetim, üç sistemde temiz kurulum testleri, kitaplıksız kullanım ve paket yönlendirmeleri. |
 | v2.3.4 | 22 Ara 2026 | Fransızca afişlerde kaynak kapsamı, baskıya bağlı inceleme kaydı ve birleşik karar eklendi. |
 | v2.3.3 | 15 Ara 2026 | Renk ve hafıza kuralı tam metin okumasıyla düzeltildi: «renkli zemin katkı vermez» yumuşatıldı (tek deney, çekinceli; açık tonlu zemin okunaklılık için serbest); son sınama turu renksiz (renkli öğrenip renksiz sınanmak en kötü sonuç); aynı renk sayfada tek anlam (kırmızı: FİİL, dişil ve tuzak birlikte olmaz); kırmızı–yeşil tek ayrım değil (açıklık farkı 1,3:1); «dil bilgisi renk kodu kalıcı» iddiası çelişkili bulundu ve kuraldan çıkarıldı. Kanıt tablosu: 4 tam metin, 5 özet. Betik değişmedi. |
 | v2.3.2 | 15 Ara 2026 | Renk ve hafıza: dört kaynaklı yeni dayanak («Renk ve hafıza»); KİM mavi · FİİL kırmızı · GERİSİ yeşil tek kod olarak bütün şablonlara işlendi (pano ve oyun afişi şablonları ayrı paletler kullanıyordu); renk yazıda, zemin beyaz; eril/dişil kodu aynı tabloda karışmaz; elle kontrol listesine «Renk» maddesi. Betik değişmedi (kaynaklarda sayısal eşik yok). |

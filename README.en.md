@@ -6,7 +6,7 @@
 
 ### Tests your study notes: are they correct, do they teach, are they fit to publish?
 
-![License](https://img.shields.io/badge/license-usage%20rights-lightgrey) ![Format](https://img.shields.io/badge/format-Claude%20skill-8A63D2) ![Model](https://img.shields.io/badge/model-independent-brightgreen) ![Language](https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Tests](https://img.shields.io/badge/tests-294%20tests%20%2B%20235%20counterexamples-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![License](https://img.shields.io/badge/license-usage%20rights-lightgrey) ![Format](https://img.shields.io/badge/format-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-independent-brightgreen) ![Language](https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Tests](https://img.shields.io/badge/tests-337%20tests%20%2B%20235%20counterexamples-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
@@ -14,7 +14,7 @@ Türkçe: [README.md](README.md)
 
 The name comes from the Turkish verb *sınamak* ("to test"), formed the same way as its sibling skill Durulaç. It tests the
 document, and it also covers the most important dimension of its own scale: the student testing themselves. Sınaç is a
-Claude skill that audits lecture notes, topic explanations, guides and student PDFs against an evidence-based scale.
+Codex and Claude Code skill that audits lecture notes, topic explanations, guides and student PDFs against an evidence-based scale.
 
 It detects the document's **academic field** and its **visual or verbal format** on its own: a medical note is not judged
 by a language-learning scale, and a visual anatomy atlas is not judged by a plain-text scale. Every finding comes with a
@@ -304,12 +304,12 @@ inputs still take 2.4–5.6 s; the real 1.9 MB note takes about 3.2 s (unchanged
 ## Usage
 
 ```bash
-python3 ~/.claude/skills/sinac/scripts/ogretim_denetim.py lecture-note.md   # finds the field itself
+python3 scripts/ogretim_denetim.py lecture-note.md   # finds the field itself
 python3 scripts/ogretim_denetim.py note.md --pdf note.pdf --alan tip        # PDF measurement, force the field
 python3 scripts/ogretim_denetim.py note.md --json --yil 2026                # machine-readable; fixed evaluation year
 ```
 
-In Claude, in plain words or by name: "Sınaç, audit this pharmacology note", "Does this PDF teach?", "Is my law lecture note
+In Codex or Claude Code, in plain words or by name: "Sınaç, audit this pharmacology note", "Does this PDF teach?", "Is my law lecture note
 up to date?"
 
 **Silencing a false alarm** (a reason is required; a silencing without a reason does not lift a blocker):
@@ -337,16 +337,27 @@ python3 scripts/fransizca_hazirlik.py DOC.md [--kip otomatik|gunluk|pano|afis-re
 
 ## Installation
 
+Use Python 3.9+ and Git. For Codex, ask Skill Installer to install `--repo mesutbsdgn/sinac --path . --name sinac`. Alternatively, run these commands on macOS or Linux.
+
 ```bash
-git clone https://github.com/mesutbsdgn/sinac.git ~/.claude/skills/sinac
+git clone https://github.com/mesutbsdgn/sinac.git ~/.agents/skills/sinac
+python3 ~/.agents/skills/sinac/scripts/kurulum_doktoru.py
 ```
 
-Python 3.9+, standard library only, no network. For PDF measurement, optional poppler (`pdftotext`, `pdfimages`,
-`pdftoppm`).
+In Windows PowerShell use the following commands.
+
+```powershell
+git clone https://github.com/mesutbsdgn/sinac.git "$HOME/.agents/skills/sinac"
+py -3 -X utf8 "$HOME/.agents/skills/sinac/scripts/kurulum_doktoru.py"
+```
+
+For Claude Code replace `.agents` with `.claude`. For OpenCode use `.opencode/skills/sinac` inside a project. Run relative script paths from the installation directory. Git installations can be updated with `git pull --ff-only` after backing up local changes. Move the folder outside the skills directory to uninstall.
+
+The doctor tests the core auditor against an [intentionally incomplete note](ornekler/ilk-not.md). Optional features use Poppler for PDF checks and Markdown plus Playwright with Chrome or Chromium for poster rendering. French phrase extraction works without a personal library. Exit 3 means source matching was skipped or incomplete. See the [installation guide in Turkish](docs/kurulum.md).
 
 ## How it was tested
 
-**Tests:** 294 tests (including 211 + 24 counterexamples and 8 gold/test sets, 178 documents), all passing.
+**Tests:** 337 tests (including 211 + 24 counterexamples and 8 gold/test sets, 178 documents), all passing.
 
 | File | Count | Scope |
 |---|---|---|

@@ -367,6 +367,7 @@ yon: dikey
             self.assertEqual(veri["sinac"]["bulgular"], [])
             self.assertEqual(veri["sinac"]["karar"], "tanımlı kapsamda uygun")
 
+    @unittest.skipUnless(shutil.which("pdftotext") and shutil.which("pdfimages"), "Poppler eksik")
     def test_mission_sante_ornek_fis_rehberi_pdf_ile_8_boyut_tam_puan(self):
         kok = Path(__file__).resolve().parent.parent
         sablon_metin = (kok / "assets" / "fransizca-fis-rehber-sablon.md").read_text(encoding="utf-8")
@@ -492,6 +493,7 @@ yon: dikey
         self.assertNotIn(fa.TURKCE_GIZLE, fa.md_den_html(yol)[1])
         self.assertIn(fa.TURKCE_GIZLE, fa.md_den_html(yol, "yok")[1])
 
+    @unittest.skipUnless(shutil.which("pdftotext") and shutil.which("pdfimages"), "Poppler eksik")
     def test_etkinlik_afisi_sablon_pdf_ile_8_boyut_tam_puan(self):
         kok = Path(__file__).resolve().parent.parent
         sablon_metin = (kok / "assets" / "fransizca-etkinlik-afisi-sablon.md").read_text(encoding="utf-8")
@@ -548,6 +550,7 @@ yon: yatay
         self.assertEqual(s_temiz["kip"], "etkinlik-afisi")
         self.assertEqual(s_temiz["bulgular"], [])
 
+    @unittest.skipUnless(shutil.which("pdftotext") and shutil.which("pdfimages"), "Poppler eksik")
     def test_oyun_afisi_sablon_pdf_ile_8_boyut_tam_puan(self):
         kok = Path(__file__).resolve().parent.parent
         sablon_metin = (kok / "assets" / "fransizca-oyun-afisi-sablon.md").read_text(encoding="utf-8")

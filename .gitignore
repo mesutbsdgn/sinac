@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Yerel kitaplık ve isteğe bağlı Python ortamı
+/yerel-kaynak.json
+/.venv/

@@ -4,16 +4,17 @@
 Kitap metinleri depoya kopyalanmaz: betik, kullanıcının diskindeki `.md` kitaplığını her çalışmada yerinde okur.
 
 Kullanım:
+  python3 scripts/fransizca_kaynak.py --kitapliksiz --belge AFIS.md --rapor AFIS.kaynak.md
   python3 scripts/fransizca_kaynak.py --liste
   python3 scripts/fransizca_kaynak.py --konu "olumsuzluk ne pas aimer"
   python3 scripts/fransizca_kaynak.py --kalip "Comment tu t'appelles"
   python3 scripts/fransizca_kaynak.py --belge AFIS.md [--rapor AFIS.kaynak.md]
   python3 scripts/fransizca_kaynak.py --duzeltme-ekle "yanlış biçim" "doğru biçim"
 
-Tek yazdığı dosya düzeltme defteridir (<kök>/_SISTEM/hoca-duzeltmeleri.tsv), o da yalnız --duzeltme-ekle ile.
+Rapor dışında yalnızca düzeltme defterine yazar (<kök>/_SISTEM/hoca-duzeltmeleri.tsv), o da yalnız --duzeltme-ekle ile.
 
 Kitaplık kökü sırasıyla: --proje-kok, SINAC_FRANSIZCA_KOK, beceri kökündeki yerel-kaynak.json ({"kok": …, "hoca": …}).
-Çıkış: 0 tamam · 2 kullanım/kaynak hatası · 3 belgede kaynakta bulunamayan cümle var.
+Çıkış: 0 tamam · 2 kullanım/kaynak hatası · 3 kaynak taranmadı veya eşleşmeyen ifade var.
 
 "Bulundu" cümlenin bir kitapta geçtiğini gösterir, o bağlamda doğru olduğunu kanıtlamaz. "Bulunamadı" yanlış demek
 değildir (kitaplıkta yok ya da OCR bozmuş olabilir); hocaya ya da birincil kaynağa sorulur.
@@ -245,6 +246,7 @@ def main(argv=None) -> int:
     is_.add_argument("--kalip", help="Fransızca kalıp ya da cümle")
     is_.add_argument("--belge", type=Path, help="Cümlelerinin kaynağı dökümlenecek belge")
     is_.add_argument("--duzeltme-ekle", nargs=2, metavar=("YANLIŞ", "DOĞRU"), help="Verilen düzeltmeyi deftere yaz")
+    ap.add_argument("--kitapliksiz", action="store_true", help="Kaynak taramadan ifadeleri çıkar")
     ap.add_argument("--proje-kok")
     ap.add_argument("--duzeltmeler", type=Path, help="Düzeltme defteri (varsayılan: <kök>/_SISTEM/hoca-duzeltmeleri.tsv)")
     ap.add_argument("--hoca", type=Path, help="Hocanın kendi kalıp dosyası (.md); en önce bu okunur")
@@ -252,12 +254,36 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, default=8)
     a = ap.parse_args(argv)
 
-    ayar = ayar_oku()
-    kok = kok_bul(a.proje_kok, ayar=ayar)
+    if a.rapor and (not a.belge or a.belge.resolve() == a.rapor.resolve()):
+        ap.error("--rapor için ayrı bir çıktı yolu ve --belge verin.")
+    if a.kitapliksiz and (a.duzeltme_ekle or a.proje_kok or a.hoca or a.duzeltmeler):
+        ap.error("--kitapliksiz ile kaynak veya düzeltme seçenekleri birlikte kullanılamaz.")
+    ayar = {} if a.kitapliksiz else ayar_oku()
+    if not isinstance(ayar, dict):
+        ap.error("yerel-kaynak.json bir JSON nesnesi olmalı.")
+    secim = a.proje_kok or os.environ.get("SINAC_FRANSIZCA_KOK") or ayar.get("kok")
+    if secim and not isinstance(secim, str) and not a.kitapliksiz:
+        ap.error("Kitaplık kökü bir dizin yolu olmalı.")
+    kok = None if a.kitapliksiz else kok_bul(a.proje_kok, ayar=ayar)
     if kok is None:
-        print("Fransızca kitaplık kökü bulunamadı: --proje-kok ver, SINAC_FRANSIZCA_KOK ayarla ya da "
-              f"{YEREL_AYAR.name} yaz.", file=sys.stderr)
-        return 2
+        if not a.kitapliksiz and (secim or a.duzeltme_ekle or a.hoca or a.duzeltmeler or ayar.get("hoca")):
+            ap.error("Kitaplık dizini bulunamadı. --proje-kok ile geçerli bir dizin verin.")
+        mesaj = "Kitaplıksız çalışma · Kaynak karşılaştırması yapılmadı."
+        print(mesaj)
+        if a.belge:
+            try:
+                ifadeler = belge_cumleleri(a.belge.read_text(encoding="utf-8"))
+                print(f"{len(ifadeler)} ifade · eşleşme sayısı ölçülmedi.")
+                if a.rapor:
+                    satirlar = ["# Kaynak incelemesi", "", mesaj, "", "## İncelenecek ifadeler", ""]
+                    satirlar.extend("- [ ] " + x for x in ifadeler)
+                    a.rapor.write_text("\n".join(satirlar) + "\n", encoding="utf-8")
+            except (OSError, UnicodeError) as e:
+                print(f"Belge okunamadı veya rapor yazılamadı. {e}", file=sys.stderr)
+                return 2
+        else:
+            print("Konu ve kalıp aramak için --proje-kok ile kitaplık dizinini seçin.")
+        return 3
     hoca = a.hoca or (Path(ayar["hoca"]).expanduser() if ayar.get("hoca") else kok / HOCA_VARSAYILAN)
     if a.hoca and not a.hoca.is_file():
         print(f"hoca dosyası yok: {a.hoca}", file=sys.stderr)

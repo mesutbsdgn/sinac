@@ -3679,8 +3679,10 @@ def denetle(metin: str, olcum: dict | None = None, alan: str | None = None, dil:
         ekleyici("tablo_genis")("Doğruluk", "UYARI", f"Tablo çok geniş (~{genis - 1} sütun): her satırın ilk {TABLO_SUTUN_TAVAN} sütunu denetlendi, sonrası taranmadı",
                                 "Tabloyu böl; geniş tablo öğrenciye de okunaksızdır")
     if pdf_olculemedi:
-        ekleyici("pdf_okunamadi")("Okunaklılık", "UYARI", "Aynı adlı PDF var ama ölçülemedi (bozuk ya da okunamadı): PDF denetlenmedi",
-                                  "PDF'i yeniden üret; karar PDF ölçülmeden verilemez")
+        eksik = [ad for ad in ("pdftotext", "pdfimages") if not shutil.which(ad)]
+        oneri = ("Poppler kurun ve PATH ayarını kontrol edin. Eksik araçlar: " + ", ".join(eksik)
+                 if eksik else "PDF dosyasını kontrol edin veya yeniden üretin.")
+        ekleyici("pdf_okunamadi")("Okunaklılık", "UYARI", "PDF ölçülemedi, denetim eksik.", oneri)
     if tur and tur not in SINAMA_ISTEYEN + OKUNUS_ISTEMEYEN + ("kilavuz", "indeks", "yonetim", "sinav", "kelime-listesi"):
         ekleyici("tur")("Kendini sınama", "UYARI", f"Bilinmeyen tur: '{meta.get('tur')}'",
                         "Geçerli değerler: konu-anlatimi, rehber, ders-notu, pano, kilavuz, indeks, yonetim; "

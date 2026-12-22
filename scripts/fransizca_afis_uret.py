@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import sys
 import tempfile
 from pathlib import Path
 
@@ -113,8 +114,11 @@ def uret_pdf_ve_png(
                         sayfa.screenshot(path=str(png_yol), full_page=False)
                     tarayici.close()
                     return "playwright-chromium"
-        except Exception:
-            pass
+        except (ImportError, OSError) as exc:
+            if png_yol is not None:
+                raise RuntimeError("PNG için Playwright ve Chromium gerekli.") from exc
+        if png_yol is not None:
+            raise RuntimeError("Tarayıcı açılamadı. python -m playwright install chromium komutunu deneyin.")
 
         import weasyprint
 
@@ -134,7 +138,16 @@ def main() -> int:
         help="yok: class='tr' içindeki Türkçe ipuçlarını çıktıdan kaldırır (varsayılan: ön bilgideki 'turkce', o da yoksa var)",
     )
     args = ap.parse_args()
-    motor = uret_pdf_ve_png(args.md, args.cikti, args.png, args.turkce)
+    try:
+        motor = uret_pdf_ve_png(args.md, args.cikti, args.png, args.turkce)
+    except ImportError as e:
+        print(f"Afiş aracı eksik veya yüklenemedi ({e.name}). "
+              "Aynı Python ortamında python -m pip install Markdown playwright ve "
+              "python -m playwright install chromium çalıştırın. Ayrıntılar docs/kurulum.md.", file=sys.stderr)
+        return 2
+    except (OSError, UnicodeError, RuntimeError) as e:
+        print(f"Afiş üretilemedi. {e} Ayrıntılar docs/kurulum.md.", file=sys.stderr)
+        return 2
     print(f"Üretildi ({motor}): {args.cikti}")
     return 0
 
