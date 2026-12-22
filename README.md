@@ -6,15 +6,31 @@
 
 ### Ders notunu sınar: doğru mu, öğretir mi, yayınlanabilir mi?
 
-![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-337%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-345%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
 English: [README.en.md](README.en.md)
 
-Adı *sınamak* fiilinden gelir, kardeşi Durulaç'la aynı ekle kurulur. Hem belgeyi sınar hem de ölçeğinin en önemli boyutunu, öğrencinin kendini sınamasını anlatır. Ders notunu, konu anlatımını, rehberi ve öğrenci PDF'ini kanıta dayalı bir ölçekle denetler. Codex ve Claude Code içinde beceri olarak veya terminalden çalışır.
+Adı *sınamak* fiilinden gelir, kardeşi Durulaç'la aynı ekle kurulur. Hem belgeyi sınar hem de ölçeğinin en önemli boyutunu, öğrencinin kendini sınamasını anlatır. Ders notunu, konu anlatımını, rehberi ve öğrenci PDF'ini kanıta dayalı bir ölçekle denetler. Sohbet rehberiyle, Agent Skills uyumlu bir uygulamada, yerel MCP aracıyla veya terminalden kullanabilirsiniz.
 
 Belgenin **bilim dalını** ve **görsel/sözel biçimini** kendisi tanır; tıp notunu dil öğrenme ölçeğiyle, görsel bir anatomi atlasını düz metin ölçeğiyle değerlendirmez. Bulguları **satır numarası** ve kural kimliğiyle verir, üç durumlu bir karar söyler.
+
+## ChatGPT ve Claude • Kurulum yapmadan başla
+
+**[Sohbet rehberini indir (.txt)](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CHATGPT.txt)** veya [metni kopyala](SINAC-CHATGPT.md). Rehberi ve kişisel bilgileri çıkarılmış ders notunu aynı sohbete ekle. Ardından şunu yaz.
+
+> Sınaç rehberini kullanarak notumu sekiz boyutta incele. Öncelikli düzeltmeleri örneklerle göster.
+
+Bu yöntem elle incelemedir. Otomatik puan ve karar için Python motorunun çalışması gerekir.
+
+| Ortam | Kullanım |
+|---|---|
+| ChatGPT, Claude ve dosya okuyabilen sohbetler | [Tek dosya](SINAC-CHATGPT.md) |
+| Python ve ZIP erişimi olan sohbetler veya Agent Skills araçları | [Motorlu beceri paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CHATGPT.zip) |
+| Claude Code | [Yerel eklenti paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.6/SINAC-CLAUDE-CODE.zip) |
+| Codex, OpenCode, Gemini CLI ve GitHub Copilot | [Beceri dizinleri](docs/uyumluluk.md) |
+| Yerel MCP istemcileri | [Metin denetimi için bağlantı](docs/uyumluluk.md#yerel-mcp-bağlantısı) |
 
 ## Hızlı başlangıç
 
@@ -361,7 +377,7 @@ PDF denetimi için Poppler, afiş üretimi için Markdown ve Playwright ile Chro
 
 ## Nasıl sınandı
 
-**Testler:** 337 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil), hepsi geçiyor.
+**Testler:** 345 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil), hepsi geçiyor.
 
 | Dosya | Sayı | Kapsam |
 |---|---|---|
@@ -370,6 +386,7 @@ PDF denetimi için Poppler, afiş üretimi için Markdown ve Playwright ile Chro
 | `test_f3.py` | 89 test | Birim dil tahmini, dile duyarlı eşleştirme, sözlük, alan grupları, yeni kurallar |
 | `test_karsi_ornekler.py` | 1 test, 211 karşı örnek | Regresyon kümesi |
 | `test_sinama.py` | 75 test | v2.1.1–2.2.0: ünite dozları, düzyazı ve tablo doz hesabı, lab eşleme, hasta kimliği, öğretici örnek, PDF liste/satır kimliği, hız |
+| `test_tasinabilir.py` | 8 test | Sohbet rehberi, taşınabilir paketler ve yerel MCP |
 | `test_kurulum.py` | 10 test | Eksik paketler, kendi kendini sınama ve kitaplıksız çalışma |
 | `test_fransizca_kaynak.py` | 10 test | Kitap eşleştirme ve düzeltmeler |
 | `test_gorsel_uret.py` | 10 test | Görsel üretimi |
@@ -425,6 +442,7 @@ Sınaç dil sadeleştirmez; o iş kardeş becerisi [Durulaç](https://github.com
 
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v2.3.6 | 22 Ara 2026 | Tek dosyalık sohbet rehberi, motorlu ZIP, Claude Code eklentisi, Agent Skills uyumu ve yerel MCP aracı. |
 | v2.3.5 | 22 Ara 2026 | Kurulum doktoru, örnek denetim, üç sistemde temiz kurulum testleri, kitaplıksız kullanım ve paket yönlendirmeleri. |
 | v2.3.4 | 22 Ara 2026 | Fransızca afişlerde kaynak kapsamı, baskıya bağlı inceleme kaydı ve birleşik karar eklendi. |
 | v2.3.3 | 15 Ara 2026 | Renk ve hafıza kuralı tam metin okumasıyla düzeltildi: «renkli zemin katkı vermez» yumuşatıldı (tek deney, çekinceli; açık tonlu zemin okunaklılık için serbest); son sınama turu renksiz (renkli öğrenip renksiz sınanmak en kötü sonuç); aynı renk sayfada tek anlam (kırmızı: FİİL, dişil ve tuzak birlikte olmaz); kırmızı–yeşil tek ayrım değil (açıklık farkı 1,3:1); «dil bilgisi renk kodu kalıcı» iddiası çelişkili bulundu ve kuraldan çıkarıldı. Kanıt tablosu: 4 tam metin, 5 özet. Betik değişmedi. |

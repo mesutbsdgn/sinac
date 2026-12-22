@@ -1,5 +1,7 @@
 # Sınaç • Kurulum ve ilk denetim
 
+ChatGPT veya Claude sohbetinden doğrudan kullanmak için [sohbet rehberini ve indirme seçeneklerini](uyumluluk.md) açın. Elle inceleme kurulum gerektirmez.
+
 Temel denetim için Python 3.9 veya üstü yeterlidir. Aşağıdaki komutlarla indirmek ve güncellemek için Git gerekir. Yalnızca bir kurulum yolu seçin. Ders notlarınızı kurulum klasörünün dışında saklayın.
 
 ## Codex'e yapıştırın

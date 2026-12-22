@@ -6,3 +6,5 @@ __pycache__/
 # Yerel kitaplık ve isteğe bağlı Python ortamı
 /yerel-kaynak.json
 /.venv/
+
+/dist/
