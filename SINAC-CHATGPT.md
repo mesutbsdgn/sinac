@@ -1,4 +1,4 @@
-# Sınaç 2.3.7 • Sohbette ders notu inceleme
+# Sınaç 2.4.0 • Sohbette ders notu inceleme
 
 ## Başlatma
 
@@ -8,7 +8,7 @@ Kullanıcı “Sınaç’ı başlat”, “bu sohbette kur”, “etkinleştir�
 
 **Karşılama.** Rehber tam okunduysa, kullanıcı yalnız başlatma istediyse ve not vermediyse, kullanıcının dilinde yalnızca şu kısa yanıtı ver.
 
-> 🟢 Sınaç 2.3.7 bu sohbet için hazır.
+> 🟢 Sınaç 2.4.0 bu sohbet için hazır.
 > Çalışma modu • Rehberle elle inceleme
 > Ders notunu buraya yazabilir veya yapıştırabilirsin. Komutlar için /yardim yaz.
 
@@ -72,4 +72,4 @@ Kod 0 uygun, 1 yayına engel, 2 işlem hatası, 3 eksik denetim anlamına gelir.
 Sınaç • mesutbsdgn • https://github.com/mesutbsdgn/sinac
 Kullanım koşulları için depodaki LICENSE dosyasına bakın.
 
-Rehber sonu • Sınaç 2.3.7
+Rehber sonu • Sınaç 2.4.0

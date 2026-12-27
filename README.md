@@ -19,7 +19,7 @@ Sınaç, ders taslağını **seslendirmeden önce**, videoyu da **üretimden son
 - **Taslakta** öğrenme hedefi, kaynak bilgisi, aşamalı görsel anlatım, örnekler, sorular ve özet kontrol edilir.
 - **Videoda** ses düzeyi, ses ve görüntü süreleri, bölüm işaretleri, altyazı zamanlaması ve soru sayaçları denetlenir. Sınaç her sahneden iki kareyi karşılaştırarak boş veya değişmeyen tahtaları işaretler.
 
-Bu özellik için güncel `main` dalındaki [video denetleyicisini](scripts/video_denetim.py) kullanın. Taslak için PyYAML, video için ayrıca Pillow, FFmpeg ve FFprobe gerekir. Aşağıdaki komutlar depo kökünde, KARSU biçimindeki kendi ders dosyalarınızla çalışır.
+[Sınaç 2.4.0](https://github.com/mesutbsdgn/sinac/releases/tag/v2.4.0) ile iki ZIP paketi de [video denetleyicisini](scripts/video_denetim.py) içerir. ZIP’i açtıktan sonra `sinac/` veya Claude Code için `skills/sinac/` dizinine geçin. Taslak için PyYAML, video için ayrıca Pillow, FFmpeg ve FFprobe gerekir. Aşağıdaki komutlar bu dizinde veya depo kökünde KARSU biçimindeki kendi ders dosyalarınızla çalışır.
 
 ```bash
 python3 scripts/video_denetim.py ders.yaml --rapor taslak.json
@@ -38,7 +38,7 @@ Yeni bir sohbete aşağıdaki mesajı kopyala. Ders notunu aynı mesajın sonuna
 Sınaç’ı bu sohbette başlat. https://raw.githubusercontent.com/mesutbsdgn/sinac/main/SINAC-CHATGPT.md rehberini sonuna kadar oku ve uygula. Tanıtım yapma. Açamazsan bunu söyle ve puansız olarak doğruluk, hedefle uyum, seviye, ezber ve kavrama, okunaklılık, sıra ve akış, kendini sınama ve verimlilik açısından incele. Notumu verdiysem doğrudan incele, vermediysem çalışma modunu bildir ve notumu iste. Dosya yüklememi şart koşma.
 ```
 
-**[Mesajı tek başına aç](BASLAT.txt)** · [Güncel rehberi oku](SINAC-CHATGPT.md) · [TXT indir](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CHATGPT.txt)
+**[Mesajı tek başına aç](BASLAT.txt)** · [Güncel rehberi oku](SINAC-CHATGPT.md) · [TXT indir](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CHATGPT.txt)
 
 Bu GitHub deposunun adresini kullanıyorsan “Sınaç’ı başlat, depodaki SINAC-CHATGPT.md dosyasını oku ve bu sohbette uygula” yaz. Depo adresi [https://github.com/mesutbsdgn/sinac](https://github.com/mesutbsdgn/sinac). Doğrudan rehbere erişmek için [ham metin](https://raw.githubusercontent.com/mesutbsdgn/sinac/main/SINAC-CHATGPT.md) bağlantısını kullanabilirsin.
 
@@ -55,8 +55,8 @@ Belgenin **bilim dalını** ve **görsel/sözel biçimini** kendisi tanır; tıp
 | Ortam | Kullanım |
 |---|---|
 | ChatGPT, Claude ve dosya okuyabilen sohbetler | [Tek dosya](SINAC-CHATGPT.md) |
-| Python ve ZIP erişimi olan sohbetler veya Agent Skills araçları | [Motorlu beceri paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CHATGPT.zip) |
-| Claude Code | [Yerel eklenti paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CLAUDE-CODE.zip) |
+| Python ve ZIP erişimi olan sohbetler veya Agent Skills araçları | [Motorlu beceri paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CHATGPT.zip) |
+| Claude Code | [Yerel eklenti paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CLAUDE-CODE.zip) |
 | Codex, OpenCode, Gemini CLI ve GitHub Copilot | [Beceri dizinleri](docs/uyumluluk.md) |
 | Yerel MCP istemcileri | [Metin denetimi için bağlantı](docs/uyumluluk.md#yerel-mcp-bağlantısı) |
 
@@ -470,6 +470,7 @@ Sınaç dil sadeleştirmez; o iş kardeş becerisi [Durulaç](https://github.com
 
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v2.4.0 | 28 Ara 2026 | Ders taslağı ve MP4 incelemesi, sahne bazlı geri bildirim ve iki ZIP paketinde video desteği. |
 | v2.3.7 | 22 Ara 2026 | Bağlantıyla başlatma, çevrimdışı kısa mesaj, erişim kontrolü ve sekiz sohbet komutu. |
 | v2.3.6 | 22 Ara 2026 | Tek dosyalık sohbet rehberi, motorlu ZIP, Claude Code eklentisi, Agent Skills uyumu ve yerel MCP aracı. |
 | v2.3.5 | 22 Ara 2026 | Kurulum doktoru, örnek denetim, üç sistemde temiz kurulum testleri, kitaplıksız kullanım ve paket yönlendirmeleri. |

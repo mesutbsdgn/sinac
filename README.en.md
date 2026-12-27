@@ -16,7 +16,7 @@ Türkçe: [README.md](README.md)
 
 The [local video checker](scripts/video_denetim.py) reviews a KARSU lesson plan before narration and checks the finished MP4 against its timeline and subtitles. It flags issues such as answers appearing too soon, mismatched captions, and missing chapters. It also compares two board frames per scene and measures audio levels.
 
-Use the current `main` branch. Draft checks require PyYAML. Video checks also require Pillow, FFmpeg and FFprobe. Run from the repository root with your own lesson files.
+Both [2.4.0 ZIP packages](https://github.com/mesutbsdgn/sinac/releases/tag/v2.4.0) include the checker. Draft checks require PyYAML. Video checks also require Pillow, FFmpeg and FFprobe. Run from the repository root or the extracted `sinac/` or `skills/sinac/` directory with your own lesson files.
 
 ```bash
 python3 scripts/video_denetim.py lesson.yaml --rapor draft.json
@@ -33,10 +33,10 @@ Paste this message into a chat. No file upload is required.
 
 Use `/yardim` for help. These are chat instructions for this conversation only. Permanent installation and Python execution are separate steps.
 
-[Download the chat guide](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CHATGPT.txt) or [copy the text](SINAC-CHATGPT.md). Attach it with your anonymized notes, then ask “Apply the Sınaç guide to these notes and explain the top corrections in English.” The guide works as a manual review. Only a successful engine run can produce automated scores.
+[Download the chat guide](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CHATGPT.txt) or [copy the text](SINAC-CHATGPT.md). Attach it with your anonymized notes, then ask “Apply the Sınaç guide to these notes and explain the top corrections in English.” The guide works as a manual review. Only a successful engine run can produce automated scores.
 
-- [Skill and engine ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CHATGPT.zip) for compatible Agent Skills clients or chats with Python and ZIP access.
-- [Claude Code plugin ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.3.7/SINAC-CLAUDE-CODE.zip) for local use with `claude --plugin-dir .` in the extracted folder.
+- [Skill and engine ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CHATGPT.zip) for compatible Agent Skills clients or chats with Python and ZIP access.
+- [Claude Code plugin ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CLAUDE-CODE.zip) for local use with `claude --plugin-dir .` in the extracted folder.
 - [Client paths and local MCP setup](docs/uyumluluk.md) for Codex, Claude Code, OpenCode, Gemini CLI, GitHub Copilot and clients with stdio support.
 
 The name comes from the Turkish verb *sınamak* ("to test"), formed the same way as its sibling skill Durulaç. It tests the
