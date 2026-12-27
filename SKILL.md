@@ -1,6 +1,6 @@
 ---
 name: sinac
-description: "Sınaç, ders notlarını, çalışma kâğıtlarını ve eğitim PDF’lerini sekiz boyutta denetler. Öğretim materyali inceleme, hata bulma, sınava hazırlık, Fransızca pano ve sınıf etkinliği hazırlama isteklerinde kullan. Audits study notes and teaching PDFs in Turkish, English and French. Examples include 'Sınaç başlat', '/baslat', 'ders notumu denetle', 'bu PDF öğretir mi' and 'Sınaç'."
+description: "Sınaç, ders notlarını, çalışma kâğıtlarını ve eğitim PDF’lerini sekiz boyutta denetler. Ders videoları için ayrı bir yerel denetim profili sunar. Öğretim materyali inceleme, hata bulma, sınava hazırlık, Fransızca pano ve sınıf etkinliği hazırlama isteklerinde kullan. Audits study notes and teaching PDFs in Turkish, English and French. Examples include 'Sınaç başlat', '/baslat', 'ders notumu denetle', 'bu PDF öğretir mi' and 'Sınaç'."
 license: "See LICENSE"
 metadata:
   version: "2.3.7"
@@ -13,6 +13,9 @@ metadata:
 Öğrenciye giden belgeyi bir öğretim tasarımcısı ve alanın titiz bir hocası gibi denetle: önce **alanı** ve **biçimi**
 belirle, sonra her alanda aynı kalan ortak çekirdeği ve o alanın profilini uygula, puanla, karar ver. Dil
 sadeleştirme bu becerinin işi değildir (o iş Durulaç'ın, `turkce-ai-durulac`).
+
+## Ders videosu
+Ders YAML veya KARSU MP4 denetiminde önce references/video.md ve references/ogretim.md oku. scripts/video_denetim.py ile taslağı, ardından varsa gerçek videoyu, SRT ve zaman çizelgesiyle birlikte yerelde ölç. Video profili ile metin puanını ayrı raporla. Otomatik geçişi uzman onayı sayma.
 
 ## Sohbetten başlatma
 

@@ -6,11 +6,29 @@
 
 ### Ders notunu sınar: doğru mu, öğretir mi, yayınlanabilir mi?
 
-![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-349%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-354%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
 English: [README.en.md](README.en.md)
+
+## Yeni özellik · Ders videosu incelemesi
+
+Sınaç, ders taslağını **seslendirmeden önce**, videoyu da **üretimden sonra** yerel olarak inceler. Örneğin öğrenciye düşünme süresi tanınmadan cevap açılırsa raporda ilgili sahneyi ve düzeltme önerisini görebilirsiniz.
+
+- **Taslakta** öğrenme hedefi, kaynak bilgisi, aşamalı görsel anlatım, örnekler, sorular ve özet kontrol edilir.
+- **Videoda** ses düzeyi, ses ve görüntü süreleri, bölüm işaretleri, altyazı zamanlaması ve soru sayaçları denetlenir. Sınaç her sahneden iki kareyi karşılaştırarak boş veya değişmeyen tahtaları işaretler.
+
+Bu özellik için güncel `main` dalındaki [video denetleyicisini](scripts/video_denetim.py) kullanın. Taslak için PyYAML, video için ayrıca Pillow, FFmpeg ve FFprobe gerekir. Aşağıdaki komutlar depo kökünde, KARSU biçimindeki kendi ders dosyalarınızla çalışır.
+
+```bash
+python3 scripts/video_denetim.py ders.yaml --rapor taslak.json
+python3 scripts/video_denetim.py ders.yaml --video ders.mp4 --zaman zaman.json --srt ders.srt --rapor sonuc.json
+```
+
+**Puanı nasıl yorumlamalı?** 85/100 altındaki taslaklar ve puanı ne olursa olsun zorunlu bir kontrolden geçemeyenler düzeltmeye ayrılır. Örneğin yalnızca bir sahnenin altyazısı gecikmişse önce o sahneyi düzeltip denetimi tekrarlayın. Puan, dersin yapısını değerlendirir. Öğrencinin ne öğrendiğini, telaffuzu ve kaynak doğruluğunu ayrıca değerlendirmek gerekir.
+
+[Video dosya biçimi, puanlama ve rapor alanları](references/video.md)
 
 ## ChatGPT ve Claude • Dosya yüklemeden başla
 
@@ -387,7 +405,7 @@ PDF denetimi için Poppler, afiş üretimi için Markdown ve Playwright ile Chro
 
 ## Nasıl sınandı
 
-**Testler:** 349 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil), hepsi geçiyor.
+**Testler:** 354 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil).
 
 | Dosya | Sayı | Kapsam |
 |---|---|---|

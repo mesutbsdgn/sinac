@@ -11,6 +11,7 @@ KOK = Path(__file__).resolve().parents[1]
 DOSYALAR = (
     "SKILL.md", "LICENSE", "BASLAT.txt", "SINAC-CHATGPT.md", "docs/kurulum.md", "docs/uyumluluk.md",
     "docs/kanitlar.md", "ornekler/ilk-not.md", "ornekler/ilk-rapor.md",
+    "scripts/video_denetim.py", "references/video.md",
     "scripts/ogretim_denetim.py", "scripts/kurulum_doktoru.py", "scripts/afis_kapsam.py",
     "scripts/fransizca_hazirlik.py", "scripts/fransizca_kaynak.py",
     "scripts/fransizca_afis_uret.py", "scripts/gorsel_uret.py", "scripts/sinac_mcp.py",

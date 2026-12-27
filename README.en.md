@@ -6,11 +6,24 @@
 
 ### Tests your study notes: are they correct, do they teach, are they fit to publish?
 
-![License](https://img.shields.io/badge/license-usage%20rights-lightgrey) ![Format](https://img.shields.io/badge/format-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-independent-brightgreen) ![Language](https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Tests](https://img.shields.io/badge/tests-349%20tests%20%2B%20235%20counterexamples-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![License](https://img.shields.io/badge/license-usage%20rights-lightgrey) ![Format](https://img.shields.io/badge/format-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-independent-brightgreen) ![Language](https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Tests](https://img.shields.io/badge/tests-354%20tests%20%2B%20235%20counterexamples-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
 Türkçe: [README.md](README.md)
+
+## New · Lesson video review
+
+The [local video checker](scripts/video_denetim.py) reviews a KARSU lesson plan before narration and checks the finished MP4 against its timeline and subtitles. It flags issues such as answers appearing too soon, mismatched captions, and missing chapters. It also compares two board frames per scene and measures audio levels.
+
+Use the current `main` branch. Draft checks require PyYAML. Video checks also require Pillow, FFmpeg and FFprobe. Run from the repository root with your own lesson files.
+
+```bash
+python3 scripts/video_denetim.py lesson.yaml --rapor draft.json
+python3 scripts/video_denetim.py lesson.yaml --video lesson.mp4 --zaman timeline.json --srt lesson.srt --rapor result.json
+```
+
+Scores below 85/100 or any mandatory failure call for revision. The score measures lesson structure. Review pronunciation, subject accuracy and learning outcomes separately. See the [video profile in Turkish](references/video.md).
 
 ## ChatGPT, Claude and other assistants
 
@@ -371,7 +384,7 @@ The doctor tests the core auditor against an [intentionally incomplete note](orn
 
 ## How it was tested
 
-**Tests:** 349 tests (including 211 + 24 counterexamples and 8 gold/test sets, 178 documents), all passing.
+**Tests:** 354 tests (including 211 + 24 counterexamples and 8 gold/test sets, 178 documents).
 
 | File | Count | Scope |
 |---|---|---|
