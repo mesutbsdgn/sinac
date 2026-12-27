@@ -6,17 +6,23 @@
 
 ### Tests your study notes: are they correct, do they teach, are they fit to publish?
 
-![License](https://img.shields.io/badge/license-usage%20rights-lightgrey) ![Format](https://img.shields.io/badge/format-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-independent-brightgreen) ![Language](https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Tests](https://img.shields.io/badge/tests-354%20tests%20%2B%20235%20counterexamples-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![License](https://img.shields.io/badge/license-usage%20rights-lightgrey) ![Format](https://img.shields.io/badge/format-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-independent-brightgreen) ![Language](https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Tests](https://img.shields.io/badge/tests-358%20tests%20%2B%20235%20counterexamples-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
 Türkçe: [README.md](README.md)
 
-## New · Lesson video review
+## Sınaç 2.4.1 · Which scenes need visual support?
+
+Rule V10 checks Turkish headings and narration for direction, placement and depth cues. A sequence of text boxes alone can leave spatial relationships unclear. The `gorsel_ihtiyac` report lists the scene, matching phrase, narration steps and suggested correction. Missing visual support blocks approval even when the score is high.
+
+The checker validates the structure and order of markers locally. The connected lesson application handles illustration generation. Review the preview for subject accuracy before recording narration.
+
+## Lesson video review
 
 The [local video checker](scripts/video_denetim.py) reviews a KARSU lesson plan before narration and checks the finished MP4 against its timeline and subtitles. It flags issues such as answers appearing too soon, mismatched captions, and missing chapters. It also compares two board frames per scene and measures audio levels.
 
-Both [2.4.0 ZIP packages](https://github.com/mesutbsdgn/sinac/releases/tag/v2.4.0) include the checker. Draft checks require PyYAML. Video checks also require Pillow, FFmpeg and FFprobe. Run from the repository root or the extracted `sinac/` or `skills/sinac/` directory with your own lesson files.
+Both [2.4.1 ZIP packages](https://github.com/mesutbsdgn/sinac/releases/tag/v2.4.1) include the checker. Draft checks require PyYAML. Video checks also require Pillow, FFmpeg and FFprobe. Run from the repository root or the extracted `sinac/` or `skills/sinac/` directory with your own lesson files.
 
 ```bash
 python3 scripts/video_denetim.py lesson.yaml --rapor draft.json
@@ -33,10 +39,10 @@ Paste this message into a chat. No file upload is required.
 
 Use `/yardim` for help. These are chat instructions for this conversation only. Permanent installation and Python execution are separate steps.
 
-[Download the chat guide](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CHATGPT.txt) or [copy the text](SINAC-CHATGPT.md). Attach it with your anonymized notes, then ask “Apply the Sınaç guide to these notes and explain the top corrections in English.” The guide works as a manual review. Only a successful engine run can produce automated scores.
+[Download the chat guide](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.1/SINAC-CHATGPT.txt) or [copy the text](SINAC-CHATGPT.md). Attach it with your anonymized notes, then ask “Apply the Sınaç guide to these notes and explain the top corrections in English.” The guide works as a manual review. Only a successful engine run can produce automated scores.
 
-- [Skill and engine ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CHATGPT.zip) for compatible Agent Skills clients or chats with Python and ZIP access.
-- [Claude Code plugin ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CLAUDE-CODE.zip) for local use with `claude --plugin-dir .` in the extracted folder.
+- [Skill and engine ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.1/SINAC-CHATGPT.zip) for compatible Agent Skills clients or chats with Python and ZIP access.
+- [Claude Code plugin ZIP](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.1/SINAC-CLAUDE-CODE.zip) for local use with `claude --plugin-dir .` in the extracted folder.
 - [Client paths and local MCP setup](docs/uyumluluk.md) for Codex, Claude Code, OpenCode, Gemini CLI, GitHub Copilot and clients with stdio support.
 
 The name comes from the Turkish verb *sınamak* ("to test"), formed the same way as its sibling skill Durulaç. It tests the
@@ -384,7 +390,7 @@ The doctor tests the core auditor against an [intentionally incomplete note](orn
 
 ## How it was tested
 
-**Tests:** 354 tests (including 211 + 24 counterexamples and 8 gold/test sets, 178 documents).
+**Tests:** 358 tests (including 211 + 24 counterexamples and 8 gold/test sets, 178 documents).
 
 | File | Count | Scope |
 |---|---|---|

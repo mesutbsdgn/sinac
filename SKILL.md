@@ -3,7 +3,7 @@ name: sinac
 description: "Sınaç, ders notlarını, çalışma kâğıtlarını ve eğitim PDF’lerini sekiz boyutta denetler. Ders videoları için ayrı bir yerel denetim profili sunar. Öğretim materyali inceleme, hata bulma, sınava hazırlık, Fransızca pano ve sınıf etkinliği hazırlama isteklerinde kullan. Audits study notes and teaching PDFs in Turkish, English and French. Examples include 'Sınaç başlat', '/baslat', 'ders notumu denetle', 'bu PDF öğretir mi' and 'Sınaç'."
 license: "See LICENSE"
 metadata:
-  version: "2.4.0"
+  version: "2.4.1"
   author: mesutbsdgn
   tags: "education, teaching-materials, medical-education, quality-check, turkish, french"
 ---

@@ -6,20 +6,28 @@
 
 ### Ders notunu sınar: doğru mu, öğretir mi, yayınlanabilir mi?
 
-![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-354%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
+![Lisans](https://img.shields.io/badge/lisans-kullanım%20hakkı-lightgrey) ![Biçim](https://img.shields.io/badge/bi%C3%A7im-Codex%20%2B%20Claude%20Code-8A63D2) ![Model](https://img.shields.io/badge/model-ba%C4%9F%C4%B1ms%C4%B1z-brightgreen) ![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%2B%20English-e30a17) ![Testler](https://img.shields.io/badge/testler-358%20test%20%2B%20235%20kar%C5%9F%C4%B1%20%C3%B6rnek-brightgreen) ![test](https://github.com/mesutbsdgn/sinac/actions/workflows/test.yml/badge.svg)
 
 </div>
 
 English: [README.en.md](README.en.md)
 
-## Yeni özellik · Ders videosu incelemesi
+## Sınaç 2.4.1 · Hangi sahneye görsel gerekiyor?
+
+Sınaç, ders başlıklarında ve anlatım metninde **yön, yerleşim ve derinlik** ifadelerini arar. Örneğin “ileriden geriye” sıralamasını yalnız metin kutularıyla anlatan bir sahneyi işaretler. “Mevzilenme esasları” için kroki önerir. “Mevzi değiştirme süresi” ifadesi tek başına aynı uyarıyı üretmez.
+
+**V10** kuralı eksik gösterimde seslendirme öncesi düzeltme ister. JSON raporundaki `gorsel_ihtiyac` alanında sahne, eşleşen ifade, anlatım adımları ve öneri yer alır. Öneriyi kullanarak bir çizim hazırlayın, kalem işaretlerini ilgili adımlara bağlayın ve denetimi tekrarlayın.
+
+Sınaç yerel kurallarla gösterim sırasını ve işaretlerin konumlarını denetler. Görsel üretimini bağlı ders uygulaması yürütür. Görselin konuyu doğru anlattığını önizlemede ayrıca kontrol edin. [Kuralın ayrıntıları](references/video.md#mekânsal-görsel-ihtiyacı)
+
+## Ders videosu incelemesi
 
 Sınaç, ders taslağını **seslendirmeden önce**, videoyu da **üretimden sonra** yerel olarak inceler. Örneğin öğrenciye düşünme süresi tanınmadan cevap açılırsa raporda ilgili sahneyi ve düzeltme önerisini görebilirsiniz.
 
 - **Taslakta** öğrenme hedefi, kaynak bilgisi, aşamalı görsel anlatım, örnekler, sorular ve özet kontrol edilir.
 - **Videoda** ses düzeyi, ses ve görüntü süreleri, bölüm işaretleri, altyazı zamanlaması ve soru sayaçları denetlenir. Sınaç her sahneden iki kareyi karşılaştırarak boş veya değişmeyen tahtaları işaretler.
 
-[Sınaç 2.4.0](https://github.com/mesutbsdgn/sinac/releases/tag/v2.4.0) ile iki ZIP paketi de [video denetleyicisini](scripts/video_denetim.py) içerir. ZIP’i açtıktan sonra `sinac/` veya Claude Code için `skills/sinac/` dizinine geçin. Taslak için PyYAML, video için ayrıca Pillow, FFmpeg ve FFprobe gerekir. Aşağıdaki komutlar bu dizinde veya depo kökünde KARSU biçimindeki kendi ders dosyalarınızla çalışır.
+[Sınaç 2.4.1](https://github.com/mesutbsdgn/sinac/releases/tag/v2.4.1) ile iki ZIP paketi de [video denetleyicisini](scripts/video_denetim.py) içerir. ZIP’i açtıktan sonra `sinac/` veya Claude Code için `skills/sinac/` dizinine geçin. Taslak için PyYAML, video için ayrıca Pillow, FFmpeg ve FFprobe gerekir. Aşağıdaki komutlar bu dizinde veya depo kökünde KARSU biçimindeki kendi ders dosyalarınızla çalışır.
 
 ```bash
 python3 scripts/video_denetim.py ders.yaml --rapor taslak.json
@@ -38,7 +46,7 @@ Yeni bir sohbete aşağıdaki mesajı kopyala. Ders notunu aynı mesajın sonuna
 Sınaç’ı bu sohbette başlat. https://raw.githubusercontent.com/mesutbsdgn/sinac/main/SINAC-CHATGPT.md rehberini sonuna kadar oku ve uygula. Tanıtım yapma. Açamazsan bunu söyle ve puansız olarak doğruluk, hedefle uyum, seviye, ezber ve kavrama, okunaklılık, sıra ve akış, kendini sınama ve verimlilik açısından incele. Notumu verdiysem doğrudan incele, vermediysem çalışma modunu bildir ve notumu iste. Dosya yüklememi şart koşma.
 ```
 
-**[Mesajı tek başına aç](BASLAT.txt)** · [Güncel rehberi oku](SINAC-CHATGPT.md) · [TXT indir](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CHATGPT.txt)
+**[Mesajı tek başına aç](BASLAT.txt)** · [Güncel rehberi oku](SINAC-CHATGPT.md) · [TXT indir](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.1/SINAC-CHATGPT.txt)
 
 Bu GitHub deposunun adresini kullanıyorsan “Sınaç’ı başlat, depodaki SINAC-CHATGPT.md dosyasını oku ve bu sohbette uygula” yaz. Depo adresi [https://github.com/mesutbsdgn/sinac](https://github.com/mesutbsdgn/sinac). Doğrudan rehbere erişmek için [ham metin](https://raw.githubusercontent.com/mesutbsdgn/sinac/main/SINAC-CHATGPT.md) bağlantısını kullanabilirsin.
 
@@ -55,8 +63,8 @@ Belgenin **bilim dalını** ve **görsel/sözel biçimini** kendisi tanır; tıp
 | Ortam | Kullanım |
 |---|---|
 | ChatGPT, Claude ve dosya okuyabilen sohbetler | [Tek dosya](SINAC-CHATGPT.md) |
-| Python ve ZIP erişimi olan sohbetler veya Agent Skills araçları | [Motorlu beceri paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CHATGPT.zip) |
-| Claude Code | [Yerel eklenti paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.0/SINAC-CLAUDE-CODE.zip) |
+| Python ve ZIP erişimi olan sohbetler veya Agent Skills araçları | [Motorlu beceri paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.1/SINAC-CHATGPT.zip) |
+| Claude Code | [Yerel eklenti paketi](https://github.com/mesutbsdgn/sinac/releases/download/v2.4.1/SINAC-CLAUDE-CODE.zip) |
 | Codex, OpenCode, Gemini CLI ve GitHub Copilot | [Beceri dizinleri](docs/uyumluluk.md) |
 | Yerel MCP istemcileri | [Metin denetimi için bağlantı](docs/uyumluluk.md#yerel-mcp-bağlantısı) |
 
@@ -405,7 +413,7 @@ PDF denetimi için Poppler, afiş üretimi için Markdown ve Playwright ile Chro
 
 ## Nasıl sınandı
 
-**Testler:** 354 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil).
+**Testler:** 358 test (211 + 24 karşı örnek ve 8 altın/sınama kümesi dahil).
 
 | Dosya | Sayı | Kapsam |
 |---|---|---|
@@ -470,6 +478,7 @@ Sınaç dil sadeleştirmez; o iş kardeş becerisi [Durulaç](https://github.com
 
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
+| v2.4.1 | 28 Ara 2026 | Sahne metninden yön, yerleşim ve derinlik için görsel gereksinimi tespiti. |
 | v2.4.0 | 28 Ara 2026 | Ders taslağı ve MP4 incelemesi, sahne bazlı geri bildirim ve iki ZIP paketinde video desteği. |
 | v2.3.7 | 22 Ara 2026 | Bağlantıyla başlatma, çevrimdışı kısa mesaj, erişim kontrolü ve sekiz sohbet komutu. |
 | v2.3.6 | 22 Ara 2026 | Tek dosyalık sohbet rehberi, motorlu ZIP, Claude Code eklentisi, Agent Skills uyumu ve yerel MCP aracı. |
