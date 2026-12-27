@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from ogretim_denetim import denetle
+from gorsel_ihtiyac import incele
 
 
 def norm(t):
@@ -20,7 +21,8 @@ def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def plan(d):
+def plan(d, root=Path(".")):
+    needs = []
     scenes = d["sahneler"]
     if not scenes:
         raise ValueError("Sahne yok")
@@ -72,6 +74,11 @@ def plan(d):
                     questions_ok += 1
         elif kind not in ("kapak", "ozet"):
             body.append(i)
+            checks = incele(s, i, root) if kind != "hizli_tekrar" else []
+            needs.extend(checks)
+            for check in checks:
+                if check["durum"] == "eksik":
+                    add(i, "V10", check["eylem"])
             shape = (
                 kind == "akis"
                 and len(s.get("kutular", [])) >= 2
@@ -102,7 +109,7 @@ def plan(d):
                 )
                 >= 2
             )
-            if shape and linked:
+            if shape and linked and all(x["durum"] != "eksik" for x in checks):
                 visual.append(i)
             if re.search(
                 r"örne[kğ]|söz gelimi|diyelim|arasındaki fark|karşılaşt|çünkü|bu nedenle|ilki |neden",
@@ -178,6 +185,7 @@ def plan(d):
         "bulgular": issues,
         "sahneler": parts,
         "sekil": visual,
+        "gorsel_ihtiyac": needs,
         "ogretim": body,
         "ornek_belirtisi": examples,
         "soru": questions,
@@ -365,7 +373,7 @@ def main():
         import yaml
 
         d = yaml.safe_load(a.ders.read_text(encoding="utf-8"))
-        r = plan(d)
+        r = plan(d, a.ders.parent)
         r["ders_sha256"] = sha(a.ders)
         if a.video:
             film(d, r, a.video, a.zaman, a.srt)

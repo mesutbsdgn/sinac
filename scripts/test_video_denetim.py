@@ -50,6 +50,43 @@ class TestVideo(unittest.TestCase):
     def test_esik(self):
         self.assertEqual(decide({"puan": 84.9, "esik": 85, "bulgular": []}), 1)
 
+    def test_mekansal(self):
+        for text in (
+            "Mevzilenme esasları",
+            "İLERİDEN GERİYE kademelenme",
+            "Mevzi seçimi",
+            "Sağ ve sol kanatlar",
+        ):
+            self.d["sahneler"][1]["baslik_seridi"] = text
+            r = plan(self.d)
+            self.assertEqual(decide(r), 1)
+            self.assertTrue(
+                any(b["kural"] == "V10" and b["sahne"] == 2 for b in r["bulgular"])
+            )
+
+    def test_mevzi_suresi(self):
+        self.d["sahneler"][1]["baslik_seridi"] = "Mevzi değiştirme süresi"
+        self.assertEqual(plan(self.d)["gorsel_ihtiyac"], [])
+
+    def test_kademe(self):
+        s = self.d["sahneler"][1]
+        s.update(
+            tur="kademeler",
+            baslik_seridi="İleriden geriye",
+            yon_etiket="Geri",
+            kademeler=[{}, {}],
+        )
+        self.assertEqual(decide(plan(self.d)), 0)
+        s["adimlar"].reverse()
+        self.assertEqual(decide(plan(self.d)), 1)
+
+    def test_bos_dosya(self):
+        s = self.d["sahneler"][1]
+        s.update(
+            tur="gorsel_kalem", baslik_seridi="Mevzilenme esasları", dosya="olmayan.png"
+        )
+        self.assertEqual(decide(plan(self.d)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -15,6 +15,7 @@ belirle, sonra her alanda aynı kalan ortak çekirdeği ve o alanın profilini u
 sadeleştirme bu becerinin işi değildir (o iş Durulaç'ın, `turkce-ai-durulac`).
 
 ## Ders videosu
+V10 görsel ihtiyacı bulgularında sahne ve kaynakla eşleşen görsel adayını hazırla. İşaretlerin anlatımla sırasını önizlemede kontrol et, ardından taslağı tekrar denetle. Eksik görsel varken ses üretimine geçme.
 Ders YAML veya KARSU MP4 denetiminde önce references/video.md ve references/ogretim.md oku. scripts/video_denetim.py ile taslağı, ardından varsa gerçek videoyu, SRT ve zaman çizelgesiyle birlikte yerelde ölç. Video profili ile metin puanını ayrı raporla. Otomatik geçişi uzman onayı sayma.
 
 ## Sohbetten başlatma

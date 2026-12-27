@@ -63,6 +63,7 @@ class Paket(unittest.TestCase):
         with zipfile.ZipFile(self.kok / "SINAC-CHATGPT.zip") as z:
             self.assertIn("sinac/SKILL.md", z.namelist())
             self.assertIn("sinac/scripts/video_denetim.py", z.namelist())
+            self.assertIn("sinac/scripts/gorsel_ihtiyac.py", z.namelist())
             self.assertIn("sinac/references/video.md", z.namelist())
             for ad in z.namelist():
                 self.assertTrue(ad.startswith("sinac/"))

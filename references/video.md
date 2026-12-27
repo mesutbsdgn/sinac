@@ -16,3 +16,9 @@ Açılış kazanımı 10, özet 10, kaynak alanları 10, soru ve ayrı cevap sı
 - `zaman.json` sahne sırasındaki nesnelerden oluşur. Her nesnede `no`, `baslangic` (video başından saniye), `frames` (30 kare/sn), `adimlar` (bas, ses, cizim), `sayac` (başlangıç ve bitiş çiftleri) ve `altyazi` (başlangıç, bitiş, metin) bulunur. Sahne içindeki zamanlar sahnenin başlangıcına göredir.
 - Video denetimi dört eşleşen dosyayı birlikte ister. SRT zamanları video başından itibaren ölçülür. Tek başına MP4 bu profil için yeterli değildir.
 - JSON raporunda `puan` yapısal puanı, `karar` kontrol sonucunu, `bulgular` sahne ve kural bazındaki önerileri, `duzelt` zorunlu düzeltme konumlarını gösterir. `video` alanı yalnızca medya taramasında eklenir. `OLCULEMEDI` durumunda puan verilmez.
+
+## Mekânsal görsel ihtiyacı
+
+V10 kuralı başlık ve anlatımda yerleşim, derinlik ve yön belirten Türkçe ifadeleri arar. Örneğin “mevzilenme esasları” bir kroki gerektirir. “Mevzi değiştirme süresi” tek başına bu kuralı tetiklemez. Özet ve soru sahneleri kapsam dışıdır. Sıralı kutular mekânsal gösterim yerine geçmez. Raporda gorsel_ihtiyac altında sahne, ilişki, kanıt, anlatım adımları ve eylem bulunur. Eksik gösterim puan yüksek olsa da düzeltme gerektirir.
+
+Derinlik için yönü olan ve sıralı açılan kademeler veya gorsel_kalem kullan. İkinci biçimde ders dizinindeki görseli önce aç, en az iki farklı konumu ayrı adımlarda sırayla göster. Görsel dosyası kontrolü için Pillow gerekir. yapi_uygun yalnızca yapısal kontroldür. Kaynağa uygunluğu, görsel anlamı ve kalemin doğru nesneye değdiğini ayrıca incele. Bu kural yeni bir model eğitmez. Sınaç görsel üretim servisine bağlanmaz.
